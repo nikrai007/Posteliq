@@ -17,8 +17,8 @@ Posteliq is a **future open-source Mail server, Email marketing platform** desig
 
 ![Posteliq Banner](brand/04-social-and-oauth/og-card-1200x630.png)
 
-# Just 3 steps to send a billion emails!
-**Billion emails. Any business. Guaranteed.**
+# Just 3 steps to send smarter emails!
+**Your mail infrastructure. Your data. Your control.**
 
 ### Step 1️⃣ Install Posteliq:
 ✅ It takes **only 8️⃣ minutes** from installation to **✅ successful email sending**
@@ -40,14 +40,15 @@ cd /opt && git clone https://github.com/nikrai007/Posteliq && cd Posteliq && bas
 - Set send time or send now
 
 
-<div align="center">
-  <a href="https://www.youtube.com/embed/UHgxZa_9jGs?si=0-f1B5hDtcWImvQv" target="_blank">
-    <img src="https://img.youtube.com/vi/UHgxZa_9jGs/maxresdefault.jpg" alt="" width="80%">
-    <br />
-    <img src="https://www.iconfinder.com/icons/317714/download/png/16" alt="YouTube" width="16"/>
-    <b>Watch on Youtube</b>
-  </a>
-</div>
+## Posteliq Preview
+
+### Login
+
+![Posteliq login](docs/screenshots/posteliq-login.png)
+
+### Dashboard
+
+![Posteliq dashboard](docs/screenshots/posteliq-dashboard.png)
 
 
 ## Other installation methods
