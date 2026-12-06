@@ -31,7 +31,7 @@
   <path d="M35 119c0-9 7-16 19-16v22c0 10-7 16-19 16v-22Z" fill="url(#red)"/>
   <rect x="20" y="42" width="80" height="47" rx="7" fill="#A91527"/>
   <!-- Rear flap and letter share the envelope centreline (x=60). -->
-  <path class="flap" d="M21 42h78L65 69q-5 4-10 0L21 42Z" fill="url(#paper)" stroke="#B9C0CA" stroke-width=".6"/>
+  <path class="flap" d="M20 49q0-7 7-7h66q7 0 7 7L65 76q-5 4-10 0L20 49Z" fill="url(#paper)"/>
   <g clip-path="url(#letter-window)">
     <g class="letter">
       <rect x="32" y="47" width="56" height="37" rx="4" fill="url(#paper)" stroke="#B9C0CA" stroke-width=".6"/>
@@ -47,6 +47,6 @@
   <!-- Closed flap sits above the pocket; its open half is behind the letter. -->
   <clipPath id="closed-half"><path d="M19 42h82v48H19z"/></clipPath>
   <g clip-path="url(#closed-half)">
-    <path class="flap" d="M21 42h78L65 69q-5 4-10 0L21 42Z" fill="url(#paper)" stroke="#B9C0CA" stroke-width=".6"/>
+    <path class="flap" d="M20 49q0-7 7-7h66q7 0 7 7L65 76q-5 4-10 0L20 49Z" fill="url(#paper)"/>
   </g>
 </svg>
