@@ -191,6 +191,7 @@ services:
         - ./conf:/opt/billionmail/conf
         - ./logs:/opt/billionmail/logs
         - ./logs/core:/opt/billionmail/core/logs
+        - ./core/public/dist:/opt/billionmail/core/public/dist:ro
         - ./core-data:/opt/billionmail/core/data
         - /var/run/docker.sock:/var/run/docker.sock:ro
         - ./vmail-data:/opt/billionmail/vmail-data
