@@ -1,0 +1,1 @@
+import{_ as a,c as o,o as t,a6 as i}from"./chunks/framework.DfHQExR6.js";const p=JSON.parse('{"title":"Demo","description":"","frontmatter":{},"headers":[],"relativePath":"start/demo.md","filePath":"start/demo.md"}'),l={name:"start/demo.md"};function r(m,e,d,n,s,c){return t(),o("div",null,e[0]||(e[0]=[i("",5)]))}const h=a(l,[["render",r]]);export{p as __pageData,h as default};

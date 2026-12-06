@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" fill="none">
+  <defs>
+    <clipPath id="pClip_dark"><path d="M20 21 A5 5 0 0 1 25 16 H61 A22.5 22.5 0 0 1 83.5 38.5 A22.5 22.5 0 0 1 61 61 H25 A5 5 0 0 1 20 56 V21 Z"/></clipPath>
+    
+    <linearGradient id="mTex_dark" x1="20" y1="16" x2="84" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFAFA"/><stop offset="100%" stop-color="#E5E7EB"/>
+    </linearGradient>
+    <linearGradient id="redB_dark" x1="22" y1="60" x2="83" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444"/><stop offset="58%" stop-color="#DC2626"/><stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <linearGradient id="redS_dark" x1="36" y1="70" x2="36" y2="103" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B91C1C"/><stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(40 0)">
+  <path d="M31 60 H46 V94 C46 100 41 104 33 104 C31.5 104 31 103 31 101 V60 Z" fill="url(#redS_dark)"/>
+  <g clip-path="url(#pClip_dark)">
+    <rect x="20" y="16" width="64" height="46" fill="url(#redB_dark)"/>
+    <polygon points="20,16 50,41 20,62" fill="url(#mTex_dark)"/>
+    <path d="M20 16 H84 L54 41 C51.5 43 48.5 43 46 41 L20 16 Z" fill="url(#mTex_dark)"/>
+    <path d="M20 16 L46 41 C48.5 43 51.5 43 54 41 L84 16" stroke="#CBD5E1" stroke-width="1" fill="none"/>
+  </g>
+  <path d="M20 21 A5 5 0 0 1 25 16 H61 A22.5 22.5 0 0 1 83.5 38.5" stroke="#D1D5DB" stroke-width="0.8" fill="none"/>
+  <path d="M83.5 38 C83.5 54 73 64 56 64 H45 C36 64 31 69 31 78 V103.5 C27.5 100.5 26 95.5 26 87.5 C26 67 35 54 49 54 H58 C70 54 78 48 82 35 C83 33 83.5 35 83.5 38 Z" fill="url(#mTex_dark)" stroke="#D1D5DB" stroke-width="0.8"/>
+  </g>
+  <text x="90" y="150" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="650" letter-spacing="-0.7" fill="#FAFAFA">Posteliq</text>
+</svg>
