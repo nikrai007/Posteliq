@@ -1321,7 +1321,7 @@ HTTP_PORT=${HTTP_PORT}
 HTTPS_PORT=${HTTPS_PORT}
 
 # Web deployment base path. Keep empty for root deployment.
-# Set to /billionmail when embedding behind aaPanel path proxy.
+# Set to /posteliq when embedding behind aaPanel path proxy.
 WEB_BASE_PATH=
 
 # Shared secret used by aaPanel to request trusted Posteliq SSO tokens.

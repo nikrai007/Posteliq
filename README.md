@@ -57,6 +57,9 @@ cd /opt && git clone https://github.com/nikrai007/Posteliq && cd Posteliq && bas
 cd /opt && git clone https://github.com/nikrai007/Posteliq && cd Posteliq && cp env_init .env && docker compose up -d || docker-compose up -d
 ```
 
+Open `http://localhost/posteliq` and sign in with `Posteliq` / `Posteliq`.
+Change these defaults before exposing the portal to the internet.
+
 ## Management script
 - Management help
 

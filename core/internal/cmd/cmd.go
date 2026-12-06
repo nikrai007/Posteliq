@@ -449,6 +449,7 @@ var (
 					return
 				}
 
+				r.Response.Header().Set("Cache-Control", "no-store")
 				r.Response.ServeFile("public/dist/index.html")
 			})
 
