@@ -3,7 +3,7 @@
 		<div class="login-card">
 			<div class="logo-container">
 				<div class="logo">
-					<img class="w-full" src="@/assets/images/logo.png" />
+					<img class="animated-logo" src="/posteliq-animated-mail.svg" alt="Posteliq" />
 				</div>
 			</div>
 
@@ -212,7 +212,13 @@ getCode()
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 70px;
+	width: 104px;
+	height: 124px;
+
+	.animated-logo {
+		width: 100%;
+		height: 100%;
+	}
 
 	&-container {
 		display: flex;

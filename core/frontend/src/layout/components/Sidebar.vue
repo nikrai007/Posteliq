@@ -12,10 +12,10 @@
 		}">
 		<!-- 应用标志和名称 -->
 		<div class="app-logo" :class="{ collapse: isCollapse }">
-			<a href="/">
-				<img class="icon" src="@/assets/images/logo.png"></img>
+			<RouterLink to="/">
+				<img class="icon" src="/posteliq-animated-mail.svg" alt="" aria-hidden="true" />
 				<span v-show="!isCollapse" class="app-name">Posteliq</span>
-			</a>
+			</RouterLink>
 		</div>
 
 		<!-- 导航菜单 -->
@@ -152,7 +152,7 @@ onMounted(() => {
 	display: flex;
 	padding: 16px 24px;
 	border-bottom: 1px solid var(--color-border-1);
-	transition: all 0.3s ease;
+	transition: padding 200ms cubic-bezier(.23, 1, .32, 1);
 
 	&.collapse {
 		justify-content: center;
@@ -167,6 +167,7 @@ onMounted(() => {
 
 	.icon {
 		width: 36px;
+		height: 43px;
 	}
 	
 	.app-name {

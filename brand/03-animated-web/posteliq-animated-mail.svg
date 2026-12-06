@@ -1,37 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Posteliq</title>
-  <desc id="desc">The Posteliq envelope P mark with a subtle red highlight pulse</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 124" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Posteliq animated mail mark</title>
+  <desc id="desc">A Posteliq envelope opens, a letter rises out, then returns</desc>
   <style>
+    .posteliq-letter {
+      animation: posteliqLetter 5.2s cubic-bezier(.77, 0, .175, 1) infinite;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .posteliq-flap {
+      animation: posteliqFlap 5.2s cubic-bezier(.77, 0, .175, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+    }
     .posteliq-shine {
-      animation: posteliqShine 4.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+      animation: posteliqShine 5.2s cubic-bezier(.23, 1, .32, 1) infinite;
       opacity: 0;
     }
+    @keyframes posteliqFlap {
+      0%, 12%, 88%, 100% { transform: translateY(0) scaleY(1); }
+      24%, 66% { transform: translateY(-1px) scaleY(-.72); }
+    }
+    @keyframes posteliqLetter {
+      0%, 16%, 84%, 100% { opacity: 0; transform: translateY(22px); }
+      32%, 64% { opacity: 1; transform: translateY(-11px); }
+    }
     @keyframes posteliqShine {
-      0%, 18% { opacity: 0; }
-      32% { opacity: .22; }
-      48%, 100% { opacity: 0; }
+      0%, 34% { opacity: 0; }
+      44% { opacity: .24; }
+      56%, 100% { opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .posteliq-shine { animation: none; opacity: 0; }
+      .posteliq-flap { animation: none; transform: translateY(-1px) scaleY(-.72); }
+      .posteliq-letter {
+        animation: posteliqLetterReduced 5.2s cubic-bezier(.23, 1, .32, 1) infinite;
+        transform: translateY(-11px);
+      }
+      .posteliq-shine { animation: none; }
+      @keyframes posteliqLetterReduced {
+        0%, 100% { opacity: .82; }
+        50% { opacity: 1; }
+      }
     }
   </style>
   <defs>
-    <clipPath id="posteliq-envelope">
-      <path d="M20 21A5 5 0 0 1 25 16H61A22.5 22.5 0 0 1 83.5 38.5 22.5 22.5 0 0 1 61 61H25A5 5 0 0 1 20 56V21Z"/>
-    </clipPath>
-    <clipPath id="posteliq-red">
-      <path d="M20 16 50 42 84 16v46H20V16Zm11 44h15v34c0 6-5 10-13 10-1.5 0-2-.9-2-3V60Z"/>
-    </clipPath>
-    <linearGradient id="posteliq-paper" x1="20" y1="16" x2="84" y2="104" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FAFAFA"/>
+    <linearGradient id="posteliq-paper" x1="24" y1="14" x2="78" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
       <stop offset="1" stop-color="#E5E7EB"/>
     </linearGradient>
-    <linearGradient id="posteliq-red-body" x1="22" y1="60" x2="83" y2="24" gradientUnits="userSpaceOnUse">
+    <linearGradient id="posteliq-red-body" x1="22" y1="62" x2="83" y2="22" gradientUnits="userSpaceOnUse">
       <stop stop-color="#EF4444"/>
       <stop offset=".58" stop-color="#DC2626"/>
       <stop offset="1" stop-color="#991B1B"/>
     </linearGradient>
-    <linearGradient id="posteliq-red-stem" x1="36" y1="70" x2="36" y2="103" gradientUnits="userSpaceOnUse">
+    <linearGradient id="posteliq-red-stem" x1="38" y1="70" x2="38" y2="110" gradientUnits="userSpaceOnUse">
       <stop stop-color="#B91C1C"/>
       <stop offset="1" stop-color="#DC2626"/>
     </linearGradient>
@@ -40,22 +61,24 @@
       <stop offset=".5" stop-color="#FFF"/>
       <stop offset="1" stop-color="#FFF" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="posteliq-front-clip">
+      <path d="M20 31 51 52 84 30v32H20V31Z"/>
+    </clipPath>
   </defs>
-  <g transform="translate(40 4)">
-    <path d="M31 60h15v34c0 6-5 10-13 10-1.5 0-2-.9-2-3V60Z" fill="url(#posteliq-red-stem)"/>
-    <g clip-path="url(#posteliq-envelope)">
-      <path d="M20 16 50 42 84 16v46H20V16Z" fill="url(#posteliq-red-body)"/>
-      <path d="M20 16h64L54 41c-2.5 2-5.5 2-8 0L20 16Z" fill="url(#posteliq-paper)"/>
-      <path d="M20 16 46 41c2.5 2 5.5 2 8 0l30-25" stroke="#CBD5E1" stroke-width="1"/>
-      <path d="M20 16 50 41 20 62Z" fill="url(#posteliq-paper)"/>
-    </g>
-    <path d="M20 21a5 5 0 0 1 5-5h36a22.5 22.5 0 0 1 22.5 22.5" stroke="#D1D5DB" stroke-width=".8"/>
-    <path d="M83.5 38c0 16-10.5 26-27.5 26H45c-9 0-14 5-14 14v25.5c-3.5-3-5-8-5-16 0-20.5 9-33.5 23-33.5h9c12 0 20-6 24-19 1-2 1.5 0 1.5 3Z" fill="url(#posteliq-paper)" stroke="#D1D5DB" stroke-width=".8"/>
-    <g clip-path="url(#posteliq-red)">
-      <g class="posteliq-shine">
-        <rect x="44" y="14" width="12" height="54" transform="skewX(-16)" fill="url(#posteliq-shine-fill)"/>
-      </g>
+  <path d="M20 21a5 5 0 0 1 5-5h36a23 23 0 0 1 23 23v18a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V21Z" fill="url(#posteliq-red-body)"/>
+  <g class="posteliq-letter">
+    <rect x="30" y="19" width="44" height="38" rx="4" fill="url(#posteliq-paper)" stroke="#CBD5E1"/>
+    <path d="M38 30h28M38 38h21M38 46h25" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <path d="M20 31 51 52 84 30v27a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V31Z" fill="url(#posteliq-red-body)"/>
+  <path d="M20 31 51 52 20 62V31Z" fill="url(#posteliq-paper)"/>
+  <path d="M84 30 51 52l33 10V30Z" fill="#B91C1C" opacity=".35"/>
+  <path class="posteliq-flap" d="M20 16h64L55 42a6 6 0 0 1-8 0L20 16Z" fill="url(#posteliq-paper)" stroke="#CBD5E1" stroke-width="1"/>
+  <path d="M84 38c0 16-10.5 26-27.5 26H45c-9 0-14 5-14 14v27.5c-3.5-3-5-8-5-16 0-22 9-35.5 23-35.5h9c12 0 20-6 24-19 1-2 2 0 2 3Z" fill="url(#posteliq-paper)" stroke="#D1D5DB" stroke-width=".8"/>
+  <path d="M31 64h15v34c0 6-5 10-13 10-1.5 0-2-.9-2-3V64Z" fill="url(#posteliq-red-stem)"/>
+  <g clip-path="url(#posteliq-front-clip)">
+    <g class="posteliq-shine">
+      <rect x="42" y="24" width="12" height="54" transform="skewX(-16)" fill="url(#posteliq-shine-fill)"/>
     </g>
   </g>
-  <text x="90" y="153" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="650" letter-spacing="-.7" fill="#FAFAFA">Posteliq</text>
 </svg>

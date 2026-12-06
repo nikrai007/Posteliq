@@ -1,23 +1,27 @@
 <div align="center">
   <a name="readme-top"></a>
-  <h1><a href="https://github.com/nikrai007/Posteliq">Posteliq 📧</a></h1>
-
-
-## An Open-Source MailServer, NewsLetter, Email Marketing Solution for Smarter Campaigns
-
-[![][license-shield]][license-link] [![][docs-shield]][docs-link] [![][github-release-shield]][github-release-link] [![][github-stars-shield]][github-stars-link]
-
-English | [简体中文](README-zh_CN.md) | [日本語](README-ja.md) | [Türkçe](README-ja.md)
+  <a href="https://github.com/nikrai007/Posteliq">
+    <img src="brand/03-animated-web/posteliq-animated-mail.svg" width="156" alt="Posteliq animated mail logo">
+  </a>
+  <h1>Posteliq</h1>
+  <p><strong>Private, self-hosted mail infrastructure and campaign delivery.</strong></p>
+  <p>Mail server · Newsletters · Transactional email · Analytics</p>
+  <p>
+    <a href="https://www.gnu.org/licenses/agpl-3.0.html"><img src="https://img.shields.io/github/license/nikrai007/Posteliq" alt="License"></a>
+    <a href="documents/posteliq/README.md"><img src="https://img.shields.io/badge/documentation-148F76" alt="Documentation"></a>
+    <a href="https://github.com/nikrai007/Posteliq/releases/latest"><img src="https://img.shields.io/github/v/release/nikrai007/Posteliq" alt="Latest release"></a>
+    <a href="https://github.com/nikrai007/Posteliq"><img src="https://img.shields.io/github/stars/nikrai007/Posteliq?color=%231890FF&amp;style=flat-square" alt="GitHub stars"></a>
+  </p>
+  <p>English · <a href="README-zh_CN.md">简体中文</a> · <a href="README-ja.md">日本語</a> · <a href="README-tr.md">Türkçe</a></p>
 </div>
-<br/>
+
+---
 
 ## What is Posteliq?
 
-Posteliq is a **future open-source Mail server, Email marketing platform** designed to help businesses and individuals manage their email campaigns with ease. Whether you're sending newsletters, promotional emails, or transactional messages, this tool will provide **full control** over your email marketing efforts. With features like **advanced analytics**, and **customer management**, you'll be able to create, send, and track emails like a pro.
+Posteliq is an **open-source mail server and email marketing platform** for newsletters, promotions, and transactional messages. Run it on your own infrastructure, keep control of your data, and manage delivery, contacts, and analytics from one portal.
 
-![Posteliq Banner](brand/04-social-and-oauth/og-card-1200x630.png)
-
-# Just 3 steps to send smarter emails!
+## Send smarter emails in three steps
 **Your mail infrastructure. Your data. Your control.**
 
 ### Step 1️⃣ Install Posteliq:

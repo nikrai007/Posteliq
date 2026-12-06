@@ -70,7 +70,7 @@ export const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-	history: createWebHistory('/'),
+	history: createWebHistory(/^\/posteliq(?:\/|$)/.test(window.location.pathname) ? '/posteliq/' : '/'),
 	routes,
 	strict: false,
 	scrollBehavior: () => ({ left: 0, top: 0 }),
