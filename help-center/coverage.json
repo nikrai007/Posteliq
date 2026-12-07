@@ -1,0 +1,1508 @@
+{
+  "routes": {
+    "src/router/modules/api.ts": [
+      "/send",
+      "/send",
+      "@/views/api/index.vue"
+    ],
+    "src/router/modules/automation.ts": [
+      "/automation",
+      "/automation",
+      "@/views/automation/index.vue"
+    ],
+    "src/router/modules/contacts.ts": [
+      "/contacts",
+      "/contacts",
+      "@/views/contacts/index.vue",
+      "group",
+      "@/views/contacts/group/index.vue",
+      "subscribers",
+      "@/views/contacts/subscribers/index.vue",
+      "suspend",
+      "@/views/contacts/suspend/index.vue",
+      "tags",
+      "@/views/contacts/tags/index.vue",
+      "settings/:id",
+      "@/views/contacts/settings/index.vue"
+    ],
+    "src/router/modules/domain.ts": [
+      "/domain",
+      "/domain",
+      "@/views/domain/index.vue",
+      "edit-domain/:domain",
+      "@/views/domain/pages/editDomain/index.vue"
+    ],
+    "src/router/modules/logs.ts": [
+      "/logs",
+      "/logs",
+      "@/views/logs/index.vue",
+      "operation",
+      "@/views/logs/operate/index.vue",
+      "error",
+      "@/views/logs/error/index.vue"
+    ],
+    "src/router/modules/mailbox.ts": [
+      "/mailbox",
+      "/mailbox",
+      "@/views/mailbox/index.vue"
+    ],
+    "src/router/modules/market.ts": [
+      "/market",
+      "/market",
+      "@/views/market/index.vue",
+      "task",
+      "@/views/market/task/index.vue",
+      "template",
+      "@/views/market/template/index.vue",
+      "task/edit",
+      "@/views/market/task/edit.vue",
+      "task/analytics/:id",
+      "@/views/market/task/analytics.vue"
+    ],
+    "src/router/modules/overview.ts": [
+      "/overview",
+      "/overview",
+      "@/views/overview/index.vue"
+    ],
+    "src/router/modules/settings.ts": [
+      "/settings",
+      "/settings",
+      "@/views/settings/index.vue",
+      "common",
+      "@/views/settings/common/index.vue",
+      "service",
+      "@/views/settings/service/index.vue",
+      "bcc",
+      "@/views/settings/bcc/index.vue",
+      "forward",
+      "@/views/settings/forward/index.vue",
+      "ai-model",
+      "@/views/settings/ai-model/index.vue",
+      "send-queue",
+      "@/views/settings/send-queue/index.vue",
+      "rspamd",
+      "@/views/settings/rspamd/index.vue"
+    ],
+    "src/router/modules/smtp.ts": [
+      "/smtp",
+      "/smtp",
+      "@/views/smtp/index.vue"
+    ],
+    "src/router/modules/template.ts": [
+      "/template",
+      "/template",
+      "@/views/template/index.vue",
+      "ai-template/:chatId",
+      "@/views/template/pages/AITemplate/index.vue"
+    ],
+    "src/router/modules/video-outreach.ts": [
+      "/video-outreach",
+      "/video-outreach",
+      "@/views/video-outreach/index.vue"
+    ]
+  },
+  "inventory": {
+    "src/views/api/components/ApiForm.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "form.active",
+        "form.addresser",
+        "form.api_name",
+        "form.domain",
+        "form.full_name",
+        "form.group_id",
+        "form.ip_whitelist",
+        "form.subject",
+        "form.template_content",
+        "form.template_id",
+        "form.track_click",
+        "form.track_open",
+        "form.unsubscribe"
+      ]
+    },
+    "src/views/api/components/ApiKey.vue": {
+      "guide": "campaign-api",
+      "fields": []
+    },
+    "src/views/api/components/ApiTest.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "form.recipient"
+      ]
+    },
+    "src/views/api/components/Overview.vue": {
+      "guide": "campaign-api",
+      "fields": []
+    },
+    "src/views/api/index.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "tableParams.active",
+        "tableParams.keyword",
+        "tableParams.time_range"
+      ]
+    },
+    "src/views/automation/index.vue": {
+      "guide": "ai-video",
+      "fields": []
+    },
+    "src/views/contacts/group/components/GroupAdd.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.double_optin",
+        "form.name"
+      ]
+    },
+    "src/views/contacts/group/components/GroupRename.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.name"
+      ]
+    },
+    "src/views/contacts/group/index.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "tableParams.keyword"
+      ]
+    },
+    "src/views/contacts/group/temp.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "checkedKeys",
+        "tableParams.keyword",
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/contacts/index.vue": {
+      "guide": "contacts-fields",
+      "fields": []
+    },
+    "src/views/contacts/settings/components/Code.vue": {
+      "guide": "contacts-fields",
+      "fields": []
+    },
+    "src/views/contacts/settings/components/Editor.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "content"
+      ]
+    },
+    "src/views/contacts/settings/components/SubscribeForm.vue": {
+      "guide": "contacts-fields",
+      "fields": []
+    },
+    "src/views/contacts/settings/components/SubscribeSettings.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.already_url",
+        "form.confirm_mail_html",
+        "form.confirm_subject",
+        "form.confirm_url",
+        "form.double_optin",
+        "form.send_welcome_email",
+        "form.success_url",
+        "form.welcome_mail_html",
+        "form.welcome_subject"
+      ]
+    },
+    "src/views/contacts/settings/components/UnsubscribeSettings.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.send_unsubscribe_email",
+        "form.unsubscribe_mail_html",
+        "form.unsubscribe_redirect_url",
+        "form.unsubscribe_subject"
+      ]
+    },
+    "src/views/contacts/settings/index.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "activeTab"
+      ]
+    },
+    "src/views/contacts/subscribers/components/ActiveSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "time",
+        "value"
+      ]
+    },
+    "src/views/contacts/subscribers/components/BatchSetTag.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.action",
+        "form.tag_ids"
+      ]
+    },
+    "src/views/contacts/subscribers/components/GroupMultipleSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/views/contacts/subscribers/components/GroupSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/views/contacts/subscribers/components/SubscriberEdit.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.active",
+        "form.attribs",
+        "form.email",
+        "form.group_ids",
+        "form.status"
+      ]
+    },
+    "src/views/contacts/subscribers/components/SubscriberImport.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.contacts",
+        "form.default_active",
+        "form.group_ids",
+        "form.import_type",
+        "form.overwrite",
+        "form.status"
+      ]
+    },
+    "src/views/contacts/subscribers/components/SubscriberTrends.vue": {
+      "guide": "contacts-fields",
+      "fields": []
+    },
+    "src/views/contacts/subscribers/components/TagSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/views/contacts/subscribers/index.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "tableParams.active",
+        "tableParams.group_id",
+        "tableParams.keyword",
+        "tableParams.last_active_status",
+        "tableParams.tags",
+        "tableParams.time_interval"
+      ]
+    },
+    "src/views/contacts/suspend/components/Scan.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.group_id",
+        "form.oper"
+      ]
+    },
+    "src/views/contacts/suspend/components/ScanLogs.vue": {
+      "guide": "contacts-fields",
+      "fields": []
+    },
+    "src/views/contacts/suspend/index.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "autoScan",
+        "tableParams.keyword"
+      ]
+    },
+    "src/views/contacts/tags/components/GroupSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/views/contacts/tags/components/TagBulk.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.data",
+        "form.group_id",
+        "form.mark_include",
+        "form.tag_ids"
+      ]
+    },
+    "src/views/contacts/tags/components/TagForm.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.group_id",
+        "form.name"
+      ]
+    },
+    "src/views/contacts/tags/components/TagSelect.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/views/contacts/tags/index.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "tableParams.group_id",
+        "tableParams.keyword"
+      ]
+    },
+    "src/views/domain/components/BlacklistDetection.vue": {
+      "guide": "domain-dns",
+      "fields": []
+    },
+    "src/views/domain/components/CheckLogs.vue": {
+      "guide": "domain-dns",
+      "fields": []
+    },
+    "src/views/domain/components/DomainDns.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "dkimKeySize"
+      ]
+    },
+    "src/views/domain/components/DomainForm.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "form.domain",
+        "form.email",
+        "form.hostname",
+        "form.mailboxes",
+        "form.outbound_ip",
+        "form.quota",
+        "form.quota_unit",
+        "initAi",
+        "urls[index]"
+      ]
+    },
+    "src/views/domain/components/DomainIpSet.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "showModal"
+      ]
+    },
+    "src/views/domain/components/DomainSelect.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "domain"
+      ]
+    },
+    "src/views/domain/components/DomainSsl/OtherCert.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "certInfo.cert_pem",
+        "certInfo.key_pem"
+      ]
+    },
+    "src/views/domain/components/DomainSsl/index.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "menu"
+      ]
+    },
+    "src/views/domain/components/IpStatus.vue": {
+      "guide": "domain-dns",
+      "fields": []
+    },
+    "src/views/domain/components/NotSpam.vue": {
+      "guide": "domain-dns",
+      "fields": []
+    },
+    "src/views/domain/components/WaitAndCheckDomainStatus.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "show"
+      ]
+    },
+    "src/views/domain/index.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/AISettings.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "prompt"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/CompanyProfile.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "company_profile",
+        "email",
+        "legal_company_name",
+        "phone",
+        "support_url",
+        "web_site"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/DomainConfiguration.vue": {
+      "guide": "domain-dns",
+      "fields": [
+        "brandInfo",
+        "catch_email",
+        "domainIp",
+        "domainTit",
+        "hostname",
+        "mailboxes",
+        "quota",
+        "unit",
+        "urls[index]"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/FooterSettings.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "copyright_text"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/ProjectDetails.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "description",
+        "knowledgeBasePreview",
+        "knowledgeContent",
+        "knowledgeModalShow",
+        "knowledgeTitle",
+        "project_name"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/Sitemap.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "item.title",
+        "item.uri_path"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/Styling.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "accent_color",
+        "body_font",
+        "container_background",
+        "heading_font",
+        "link_footer_color",
+        "link_social_color",
+        "page_background",
+        "text_color"
+      ]
+    },
+    "src/views/domain/pages/editDomain/components/Typography.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "body_font",
+        "heading_font"
+      ]
+    },
+    "src/views/domain/pages/editDomain/index.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/views/login/index.vue": {
+      "guide": "00-start",
+      "fields": [
+        "form.password",
+        "form.username",
+        "form.validate_code"
+      ]
+    },
+    "src/views/logs/error/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/logs/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/logs/operate/index.vue": {
+      "guide": "settings",
+      "fields": [
+        "tableParams.keyword",
+        "tableParams.type"
+      ]
+    },
+    "src/views/mailbox/components/DomainSelect.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "domain"
+      ]
+    },
+    "src/views/mailbox/components/MailboxBatchAdd.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "form.count",
+        "form.domain",
+        "form.password",
+        "form.prefix",
+        "form.quota",
+        "form.quota_active",
+        "form.unit",
+        "show"
+      ]
+    },
+    "src/views/mailbox/components/MailboxExport.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "form.domain",
+        "form.format",
+        "show"
+      ]
+    },
+    "src/views/mailbox/components/MailboxForm.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "form.active",
+        "form.domain",
+        "form.full_name",
+        "form.isAdmin",
+        "form.local_part",
+        "form.password",
+        "form.quota",
+        "form.quota_active",
+        "form.unit"
+      ]
+    },
+    "src/views/mailbox/components/MailboxImport.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "show"
+      ]
+    },
+    "src/views/mailbox/index.vue": {
+      "guide": "mailboxes",
+      "fields": [
+        "tableParams.domain",
+        "tableParams.keyword"
+      ]
+    },
+    "src/views/market/index.vue": {
+      "guide": "campaign-api",
+      "fields": []
+    },
+    "src/views/market/task/analytics.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "dateRange",
+        "providers"
+      ]
+    },
+    "src/views/market/task/components/CreateGroup.vue": {
+      "guide": "contacts-fields",
+      "fields": [
+        "form.name",
+        "form.status"
+      ]
+    },
+    "src/views/market/task/components/FromSelect.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "domain",
+        "sender"
+      ]
+    },
+    "src/views/market/task/components/GroupSelect.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "group"
+      ]
+    },
+    "src/views/market/task/components/TagSelect.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "tag"
+      ]
+    },
+    "src/views/market/task/components/TaskDetail.vue": {
+      "guide": "campaign-api",
+      "fields": []
+    },
+    "src/views/market/task/components/TaskStatus.vue": {
+      "guide": "campaign-api",
+      "fields": []
+    },
+    "src/views/market/task/components/TaskStatusDetails.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/market/task/components/TemplateSelect.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "templateId"
+      ]
+    },
+    "src/views/market/task/edit.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "form.addresser",
+        "form.full_name",
+        "form.group_id",
+        "form.is_record",
+        "form.remark",
+        "form.start_time",
+        "form.subject",
+        "form.tag_ids",
+        "form.tag_logic",
+        "form.template_id",
+        "form.threads",
+        "form.track_click",
+        "form.track_open",
+        "form.unsubscribe",
+        "form.warmup",
+        "groupName",
+        "sendTimeType",
+        "templateContent",
+        "testEmail",
+        "threadsType"
+      ]
+    },
+    "src/views/market/task/index.vue": {
+      "guide": "campaign-api",
+      "fields": [
+        "tableParams.keyword",
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/market/template/components/TemplateAdd.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.add_type",
+        "form.temp_name"
+      ]
+    },
+    "src/views/market/template/components/TemplateForm.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.add_type",
+        "form.drag_data",
+        "form.html_content",
+        "form.temp_name"
+      ]
+    },
+    "src/views/market/template/components/TemplatePreview.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/views/market/template/edit.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.content",
+        "form.temp_name"
+      ]
+    },
+    "src/views/market/template/index.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "tableParams.keyword",
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/overview/components/BarChart.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/FilterBar.vue": {
+      "guide": "settings",
+      "fields": [
+        "activeFilter",
+        "domain"
+      ]
+    },
+    "src/views/overview/components/LineChart.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/MetricCard.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/ProviderTable.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/RateChartPanel.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/SendFailDetails.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/components/SendTodayStats.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/overview/index.vue": {
+      "guide": "settings",
+      "fields": [
+        "dateRange",
+        "domain",
+        "providers"
+      ]
+    },
+    "src/views/settings/ai-model/components/AddModel.vue": {
+      "guide": "ai-video",
+      "fields": [
+        "addModelFormData.capability",
+        "addModelFormData.max_tokens",
+        "addModelFormData.modelId",
+        "addModelFormData.title",
+        "show"
+      ]
+    },
+    "src/views/settings/ai-model/components/AddProvider.vue": {
+      "guide": "ai-video",
+      "fields": [
+        "addProviderFormData.apiKey",
+        "addProviderFormData.baseUrl",
+        "addProviderFormData.supplierName",
+        "addProviderFormData.supplierTitle",
+        "show"
+      ]
+    },
+    "src/views/settings/ai-model/components/ModelManager.vue": {
+      "guide": "ai-video",
+      "fields": [
+        "currentProvider.apiKey",
+        "currentProvider.baseUrl",
+        "currentProvider.status",
+        "item.status"
+      ]
+    },
+    "src/views/settings/ai-model/index.vue": {
+      "guide": "ai-video",
+      "fields": []
+    },
+    "src/views/settings/bcc/components/BccForm.vue": {
+      "guide": "settings",
+      "fields": [
+        "form.active",
+        "form.address",
+        "form.goto",
+        "form.type"
+      ]
+    },
+    "src/views/settings/bcc/index.vue": {
+      "guide": "settings",
+      "fields": [
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/settings/common/components/ApiSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "apiInfo.api_token",
+        "apiInfo.swagger_url"
+      ]
+    },
+    "src/views/settings/common/components/Command.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/DomainSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "networkForm.domain"
+      ]
+    },
+    "src/views/settings/common/components/IpWhitelistSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "ip"
+      ]
+    },
+    "src/views/settings/common/components/NetworkSettings.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/Notify/AlarmSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "form.name",
+        "form.recipient_list",
+        "form.sender_email",
+        "form.smtp_password",
+        "form.smtp_port",
+        "form.smtp_server"
+      ]
+    },
+    "src/views/settings/common/components/Notify/AutoCheckSettings.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/Notify/BlacklistSetting.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/Notify/NotifySettings.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/PasswordSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "securityForm.confirmPassword",
+        "securityForm.newPassword"
+      ]
+    },
+    "src/views/settings/common/components/PasswordStrengthIndicator.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/PortSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "port"
+      ]
+    },
+    "src/views/settings/common/components/ProxySettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "domain"
+      ]
+    },
+    "src/views/settings/common/components/SSLSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "networkForm.sslCert",
+        "networkForm.sslEnabled",
+        "networkForm.sslKey"
+      ]
+    },
+    "src/views/settings/common/components/SecurityPathSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "securityForm.securityPath"
+      ]
+    },
+    "src/views/settings/common/components/SecuritySettings.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/System/RetentionTime.vue": {
+      "guide": "settings",
+      "fields": [
+        "form.day"
+      ]
+    },
+    "src/views/settings/common/components/SystemSettings.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/common/components/TimezoneSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "area",
+        "zone"
+      ]
+    },
+    "src/views/settings/common/components/UsernameSettings.vue": {
+      "guide": "settings",
+      "fields": [
+        "securityForm.username"
+      ]
+    },
+    "src/views/settings/common/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/forward/components/ForwardForm.vue": {
+      "guide": "settings",
+      "fields": [
+        "form.active",
+        "form.address",
+        "form.domain",
+        "form.goto"
+      ]
+    },
+    "src/views/settings/forward/index.vue": {
+      "guide": "settings",
+      "fields": [
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/settings/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/rspamd/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/send-queue/components/param-config.vue": {
+      "guide": "settings",
+      "fields": [
+        "form.bounce_queue_lifetime",
+        "form.maximal_backoff_time",
+        "form.maximal_queue_lifetime",
+        "form.minimal_backoff_time",
+        "form.queue_run_delay",
+        "form.trigger_timeout",
+        "show"
+      ]
+    },
+    "src/views/settings/send-queue/components/queue-logs.vue": {
+      "guide": "settings",
+      "fields": [
+        "show"
+      ]
+    },
+    "src/views/settings/send-queue/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/service/components/ServiceConfig.vue": {
+      "guide": "settings",
+      "fields": [
+        "content"
+      ]
+    },
+    "src/views/settings/service/components/SettingsService.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/settings/service/index.vue": {
+      "guide": "settings",
+      "fields": []
+    },
+    "src/views/smtp/components/SmtpCard.vue": {
+      "guide": "smtp-relay",
+      "fields": []
+    },
+    "src/views/smtp/components/SmtpDns.vue": {
+      "guide": "smtp-relay",
+      "fields": []
+    },
+    "src/views/smtp/components/SmtpForm.vue": {
+      "guide": "smtp-relay",
+      "fields": [
+        "form.auth_method",
+        "form.auth_password",
+        "form.auth_user",
+        "form.helo_name",
+        "form.relay_host",
+        "form.relay_port",
+        "form.remark",
+        "form.sender_domains",
+        "form.skip_tls_verify"
+      ]
+    },
+    "src/views/smtp/components/SmtpLoading.vue": {
+      "guide": "smtp-relay",
+      "fields": []
+    },
+    "src/views/smtp/components/SmtpStatus.vue": {
+      "guide": "smtp-relay",
+      "fields": []
+    },
+    "src/views/smtp/index.vue": {
+      "guide": "smtp-relay",
+      "fields": []
+    },
+    "src/views/template/components/CreateTplModal.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "show",
+        "sourceDomain"
+      ]
+    },
+    "src/views/template/components/TemplateAdd.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.add_type",
+        "form.temp_name"
+      ]
+    },
+    "src/views/template/components/TemplateForm.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.add_type",
+        "form.drag_data",
+        "form.html_content",
+        "form.temp_name"
+      ]
+    },
+    "src/views/template/components/TemplatePreview.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/views/template/edit.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "form.content",
+        "form.temp_name"
+      ]
+    },
+    "src/views/template/index.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "row.edit_name",
+        "tableParams.keyword",
+        "tableParams.page",
+        "tableParams.page_size"
+      ]
+    },
+    "src/views/template/pages/AITemplate/components/MarkdownRender.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/views/template/pages/AITemplate/index.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "currentModelTitle",
+        "previewCode",
+        "questionContent",
+        "spinTaxLength",
+        "useSpinTax"
+      ]
+    },
+    "src/views/video-outreach/index.vue": {
+      "guide": "ai-video",
+      "fields": [
+        "tableParams.tier"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Button.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "attr",
+        "attr.value!.href",
+        "attr.value!.target",
+        "blockStyle",
+        "containerStyle",
+        "style:backgroundColor",
+        "style:border",
+        "style:borderRadius",
+        "style:color",
+        "style:custom",
+        "style:fontSize",
+        "style:fontWeight",
+        "style:letterSpacing",
+        "style:lineHeight",
+        "style:padding",
+        "style:textAlign",
+        "style:widthAuto"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Columns.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/config/Divider.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "blockStyle",
+        "containerStyle",
+        "style:borderTop",
+        "style:padding",
+        "style:textAlign",
+        "style:width"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Header.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "blockStyle",
+        "containerStyle",
+        "style:color",
+        "style:fontSize",
+        "style:fontWeight",
+        "style:head",
+        "style:letterSpacing",
+        "style:lineHeight",
+        "style:padding",
+        "style:textAlign"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Image.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "attr.value.alt",
+        "attr.value.href",
+        "attr.value.src",
+        "attr.value.target",
+        "blockStyle",
+        "containerStyle",
+        "style:custom",
+        "style:padding",
+        "style:textAlign",
+        "style:widthAuto"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Link.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "attr.value!.href",
+        "attr.value!.target",
+        "blockStyle",
+        "containerStyle",
+        "style:color",
+        "style:custom",
+        "style:fontSize",
+        "style:fontWeight",
+        "style:letterSpacing",
+        "style:lineHeight",
+        "style:padding",
+        "style:textAlign"
+      ]
+    },
+    "src/features/EmailEditor/components/config/Menu.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "blockStyle",
+        "containerStyle",
+        "style:color",
+        "style:fontSize",
+        "style:fontWeight",
+        "style:layout",
+        "style:letterSpacing",
+        "style:padding",
+        "style:textAlign"
+      ]
+    },
+    "src/features/EmailEditor/components/config/None.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/config/Text.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "blockStyle",
+        "containerStyle",
+        "style:color",
+        "style:fontSize",
+        "style:fontWeight",
+        "style:letterSpacing",
+        "style:lineHeight",
+        "style:padding",
+        "style:textAlign"
+      ]
+    },
+    "src/features/EmailEditor/components/config/columns/ColumnPropertiesPanel.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "activeCellIndex",
+        "currentCellStyle",
+        "style:backgroundColor",
+        "style:border",
+        "style:padding"
+      ]
+    },
+    "src/features/EmailEditor/components/config/columns/ColumnsPanel.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/config/columns/RowPropertiesPanel.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "columnsStyle",
+        "style:backgroundColor",
+        "style:custom",
+        "style:padding"
+      ]
+    },
+    "src/features/EmailEditor/components/config/menu/Item.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "href",
+        "label"
+      ]
+    },
+    "src/features/EmailEditor/components/config/menu/List.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "item.href",
+        "item.label"
+      ]
+    },
+    "src/features/EmailEditor/components/elements/Button.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "info.content"
+      ]
+    },
+    "src/features/EmailEditor/components/elements/Copyright.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/elements/Divider.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/elements/Header.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "info.content"
+      ]
+    },
+    "src/features/EmailEditor/components/elements/Image.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/elements/Link.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "info.content"
+      ]
+    },
+    "src/features/EmailEditor/components/elements/Menu.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/elements/Text.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "info.content"
+      ]
+    },
+    "src/features/EmailEditor/components/layout/Canvas.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/layout/Cell.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/layout/Columns.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/layout/Section.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/layout/Toolbar.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/menu/block.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/menu/index.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/shared/Collapse.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/shared/Editor.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/shared/None.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/sidebar/ConfigTabs.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "activeTab"
+      ]
+    },
+    "src/features/EmailEditor/components/sidebar/Content.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/sidebar/Page.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "pageStyle",
+        "style:backgroundColor",
+        "style:widthNumber"
+      ]
+    },
+    "src/features/EmailEditor/components/style/BaseBorder.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "config.color",
+        "config.style",
+        "config.width"
+      ]
+    },
+    "src/features/EmailEditor/components/style/BaseContainer.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/style/BaseLabel.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/style/BaseNumber.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "number"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Border.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "config.all",
+        "config.bottom",
+        "config.left",
+        "config.more",
+        "config.right",
+        "config.top"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Color.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "color"
+      ]
+    },
+    "src/features/EmailEditor/components/style/ContentText.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/FontSize.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/FontWeight.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Head.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Image.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Layout.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/LetterSpacing.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Line.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/LineHeight.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Link.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "isUnsubscribe",
+        "target",
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/MoreOptions.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/components/style/Padding.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "config.all",
+        "config.bottom",
+        "config.left",
+        "config.more",
+        "config.right",
+        "config.top"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Rounded.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "config.all",
+        "config.bottom",
+        "config.left",
+        "config.more",
+        "config.right",
+        "config.top"
+      ]
+    },
+    "src/features/EmailEditor/components/style/TextAlign.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Title.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/Width.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "width"
+      ]
+    },
+    "src/features/EmailEditor/components/style/WidthAuto.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "auto",
+        "width"
+      ]
+    },
+    "src/features/EmailEditor/components/style/WidthNumber.vue": {
+      "guide": "brand-templates",
+      "fields": [
+        "value"
+      ]
+    },
+    "src/features/EmailEditor/components/style/useNormalForm.tsx": {
+      "guide": "brand-templates",
+      "fields": [
+        "formData[formKey]"
+      ]
+    },
+    "src/features/EmailEditor/components/toolbar/index.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/containers/Editor.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/containers/EditorMenu.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/containers/EditorProvider.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/containers/EditorSidebar.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    },
+    "src/features/EmailEditor/index.vue": {
+      "guide": "brand-templates",
+      "fields": []
+    }
+  }
+}

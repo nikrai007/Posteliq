@@ -1,3 +1,6 @@
+//go:build ignore
+
+// Standalone development watcher: run explicitly with `go run run_dev.go`.
 package main
 
 import (

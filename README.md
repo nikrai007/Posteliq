@@ -25,7 +25,7 @@ Posteliq is an **open-source mail server and email marketing platform** for news
 **Your mail infrastructure. Your data. Your control.**
 
 ### Step 1️⃣ Install Posteliq:
-✅ It takes **only 8️⃣ minutes** from installation to **✅ successful email sending**
+Install on a Linux server, then configure your domain, DNS and delivery settings. Setup time depends on your server and DNS propagation.
 ```shell
 cd /opt && git clone https://github.com/nikrai007/Posteliq && cd Posteliq && bash install.sh
 ```
@@ -55,7 +55,30 @@ cd /opt && git clone https://github.com/nikrai007/Posteliq && cd Posteliq && bas
 ![Posteliq dashboard](docs/screenshots/posteliq-dashboard.png)
 
 
-## Other installation methods
+## Mobile & Progressive Web App
+
+Posteliq's admin portal adapts to phone, tablet and desktop screens, with drawer navigation, responsive forms and tables, light/dark themes, and an administrator Help Center. Install the same portal as a **PWA**—no separate mobile server or app-store download is needed.
+
+<p align="center">
+  <img src="docs/screenshots/posteliq-mobile.png" width="320" alt="Posteliq mobile dashboard in light mode">
+  <img src="docs/screenshots/posteliq-mobile-dark.png" width="320" alt="Posteliq mobile dashboard in dark mode">
+</p>
+
+*Actual portal screenshots in a mobile browser viewport; not physical-device certification.*
+
+1. Deploy Posteliq with a valid **HTTPS** URL and open it in your browser. Localhost is allowed for development.
+2. On Chromium desktop/Android, use the browser's **Install app** or **Add to Home screen** option when available. On iPhone/iPad, use Safari's **Share → Add to Home Screen**. Labels and support vary by browser.
+3. Launch Posteliq from its installed icon and sign in to your server. Use one canonical HTTPS hostname so installations consistently open the same origin.
+
+The installed app opens in a standalone window. Mail operations still require a connection to the server. Offline navigation shows a reconnect screen; mail, credentials and API responses are **not stored in service-worker caches**. This release does not add offline sending, push notifications or background sync. [Browser installation requirements](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+
+### Administrator Help Center
+
+Click **?** to search 31 locally served guides, including initial setup, VPS versus DNS-provider values, customer onboarding, mailboxes, relays, campaigns and custom features. Click **?** again to close it. The panel stays open while you work or change pages; phones use a bottom panel. Guides include examples and locally hosted screenshots where available.
+
+The entry point is shown to administrators. Guide files contain general documentation and are public static assets, not a place for secrets. Content and search are separate from the UI so an AI/search provider can be added later. See [Help Center maintenance](help-center/README.md) and [release verification](docs/mobile-pwa-verification.md).
+
+## Docker installation
 
 **Docker**
 ```shell
@@ -99,7 +122,7 @@ Most email marketing platforms are either **expensive**, **closed-source**, or *
 📊 **Advanced Analytics** – Track email delivery, open rates, click-through rates, and more.  
 📧 **Unlimited Sending** – No restrictions on the number of emails you can send.  
 🎨 **Customizable Templates** – Custom professional marketing templates for reuse.
-🔒 **Privacy-First** – Your data stays with you, no third-party tracking.  
+🔒 **Self-managed data** – Mail data lives on your server; configured relays, recipients and optional AI providers receive the data needed for their services.
 🚀 **Self-Hosted** – Run it on your own server for complete control.  
 
 ## How You Can Help 🌟

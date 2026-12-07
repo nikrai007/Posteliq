@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>SMTP relay: every field, provider values and a working test flow</h1>
+<p>Admin location: <strong>SMTP → Add / Edit</strong>. A relay is an intentional external delivery provider. It receives outgoing messages to deliver them; configuring it is different from unintended telemetry. No relay is required merely to open the dashboard. Incoming mailbox delivery still depends on your MX and mail server.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Where to get it / what to enter</th>
+<th>Example / effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider preset</td>
+<td>Select your actual provider or Custom</td>
+<td>Presets are conveniences, not proof that a host/region/account is correct</td>
+</tr>
+<tr>
+<td>Remark (<code>remark</code>)</td>
+<td>Your descriptive label</td>
+<td><code>Acme transactional relay</code></td>
+</tr>
+<tr>
+<td>Sender domains (<code>sender_domains</code>)</td>
+<td>Select Posteliq domains authorized by this provider</td>
+<td><code>example.com</code>; domains bound elsewhere may be disabled</td>
+</tr>
+<tr>
+<td>Server (<code>relay_host</code>)</td>
+<td>SMTP endpoint from provider dashboard</td>
+<td><code>smtp.provider.example</code>; hostname only, not an HTTPS API URL or your portal URL</td>
+</tr>
+<tr>
+<td>Port (<code>relay_port</code>)</td>
+<td>Provider's SMTP submission port</td>
+<td>Form starts at <code>587</code>; confirm the provider's required connection/security behavior</td>
+</tr>
+<tr>
+<td>Username (<code>auth_user</code>)</td>
+<td>SMTP credential username issued by provider</td>
+<td>May be an email, generated identifier or provider-specific literal; not automatically your website login</td>
+</tr>
+<tr>
+<td>Password (<code>auth_password</code>)</td>
+<td>SMTP password/app password/API credential as provider requires</td>
+<td>Secret; ordinary account password may not work</td>
+</tr>
+<tr>
+<td>Auth method (<code>auth_method</code>)</td>
+<td>Supported provider authentication</td>
+<td>UI offers LOGIN, PLAIN, CRAM-MD5, NONE; choose provider-required mode. NONE is only for an intentionally trusted relay</td>
+</tr>
+<tr>
+<td>Skip TLS verification (<code>skip_tls_verify</code>)</td>
+<td>Keep certificate verification enabled</td>
+<td>No Skip=<code>0</code>, Skip=<code>1</code>. Fix certificate/hostname trust errors instead of bypassing verification</td>
+</tr>
+<tr>
+<td>HELO Name (<code>helo_name</code>)</td>
+<td>Your configured sending mail hostname, if provider requires it</td>
+<td><code>mail.example.com</code>; no scheme/path</td>
+</tr>
+</tbody>
+</table>
+<p>The UI does not expose a separate STARTTLS/implicit-TLS mode selector in this form. Do not invent a field: use a provider/port combination supported by the deployed relay backend and verify actual TLS behavior. Reopening a form may reset optional values; review advanced settings before saving edits.</p>
+<h2>Example admin flow</h2>
+<ol>
+<li>In the relay provider account, verify <code>example.com</code>, publish the provider's requested DNS records, and create SMTP credentials. If the provider has a sandbox, obtain the required sending permissions or verify your test recipient.</li>
+<li>In Posteliq select Custom or the appropriate preset, label it, select <code>example.com</code>, copy the actual SMTP endpoint/port/username/password, and review advanced fields.</li>
+<li>Click <strong>Test Connection</strong>. The current test sends host, port, credentials and selected domains; it does not submit all advanced fields. A successful connection does not prove final message delivery or advanced settings.</li>
+<li>Save, inspect relay status/DNS guidance and send one authorized message from a selected domain to your test mailbox. Check the resulting SMTP logs and received authentication headers.</li>
+<li>Only then use the relay for campaigns/API sending. Confirm provider quotas and rate limits before increasing concurrency.</li>
+</ol>
+<h2>Diagnose by error</h2>
+<p>Connection timeout → check VPS egress/firewall and provider endpoint/port. Authentication rejected → check SMTP credentials and supported auth method. Sender rejected → verify the exact sender/domain with the provider. Recipient rejected → check sandbox/recipient policy. TLS error → hostname/chain/time/trust. Rate limit → reduce concurrency and respect the provider's quota; repeated retries can worsen throttling. Do not delete and recreate a working relay just to troubleshoot one recipient.</p>
+</body></html>

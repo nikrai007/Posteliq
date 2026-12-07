@@ -1,6 +1,11 @@
 <template>
 	<div class="provider-table">
-		<n-data-table :columns="columns" :data="tableData" :max-height="320"> </n-data-table>
+		<n-data-table
+			:columns="columns"
+			:data="tableData"
+			:max-height="320"
+			:scroll-x="560">
+		</n-data-table>
 	</div>
 </template>
 
@@ -54,3 +59,9 @@ const columns = ref<DataTableColumns<MailProvider>>([
 	},
 ])
 </script>
+
+<style lang="scss" scoped>
+.provider-table {
+	min-width: 0;
+}
+</style>

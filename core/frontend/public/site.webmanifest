@@ -1,7 +1,14 @@
 {
   "name": "Posteliq",
   "short_name": "Posteliq",
-  "icons": [{ "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }],
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "description": "Self-hosted mail administration, campaigns and analytics.",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
   "theme_color": "#09090B",
   "background_color": "#09090B",
   "display": "standalone"

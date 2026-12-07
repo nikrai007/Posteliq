@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Mail domains, Cloudflare DNS, hostname, IP and certificates: field guide</h1>
+<p>Admin location: <strong>Mail Domain → Add / Edit → Domain Configuration</strong>. Posteliq stores domain/mail settings. Your authoritative DNS provider publishes DNS. Your VPS provider configures reverse DNS and routed IPs. Saving one does not automatically perform the other two.</p>
+<h2>Domain form: every value</h2>
+<table>
+<thead>
+<tr>
+<th>UI field (source name)</th>
+<th>Enter / obtain from</th>
+<th>Example and effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain (<code>domain</code>, <code>domainTit</code>)</td>
+<td>Customer's owned mail domain; no scheme, path or email address</td>
+<td><code>example.com</code> for <code>hello@example.com</code>; existing domain is read-only when editing</td>
+</tr>
+<tr>
+<td>Quota (<code>quota</code>)</td>
+<td>Storage allowance you agreed for this domain</td>
+<td><code>25</code> with <code>GB</code>; not a VPS IP or disk path. Check individual mailbox limits and physical capacity separately</td>
+</tr>
+<tr>
+<td>Quota unit (<code>quota_unit</code>, <code>unit</code>)</td>
+<td>Unit paired with quota</td>
+<td>Add form offers GB/MB. Detailed configuration also has B/KB/TB. <code>5 GB</code> is 5 × 1024³ bytes</td>
+</tr>
+<tr>
+<td>Mailbox count (<code>mailboxes</code>)</td>
+<td>Maximum mailbox allowance for this domain</td>
+<td><code>5</code> for five planned addresses; it does not create five mailboxes</td>
+</tr>
+<tr>
+<td>Dedicated outbound IP (<code>outbound_ip</code>, <code>domainIp</code>)</td>
+<td>Additional IP actually routed/configured on your VPS</td>
+<td>Leave unset for normal existing routing. Never enter Cloudflare's proxy IP, your laptop IP, a hostname, or a made-up IP</td>
+</tr>
+<tr>
+<td>Hostname (<code>hostname</code>)</td>
+<td>Configured mail identity with matching DNS/TLS and appropriate PTR</td>
+<td><code>mail.example.com</code>; no <code>https://</code> or port</td>
+</tr>
+<tr>
+<td>Global catch / catch-all (<code>email</code>, <code>catch_email</code>)</td>
+<td>Intended destination for otherwise unknown addresses</td>
+<td>An existing <code>catchall@example.com</code>, if wanted; blank to avoid catch-all. This can receive typo/spam traffic; it is not a way to create named inboxes</td>
+</tr>
+<tr>
+<td>Create brand info (<code>initAi</code>, <code>brandInfo</code>)</td>
+<td>Optional AI-assisted brand import</td>
+<td>Enable only after configuring an AI provider and authorizing website content processing; ordinary mail setup does not require it</td>
+</tr>
+<tr>
+<td>Specify domain / website (<code>urls[index]</code>)</td>
+<td>Public website to extract brand information from</td>
+<td><code>https://www.example.com</code>; this is website context, not MX, API base URL or SMTP server</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Test Connection</strong> after configuring a dedicated outbound IP. This test is not a complete deliverability test. Save, reopen the record and verify values; then use the DNS status/check action. Do not assume a zero quota/count means unlimited unless your deployed backend explicitly confirms it.</p>
+<h2>DNS worksheet: where each record goes</h2>
+<p>Example only: customer domain <code>example.com</code>, mail host <code>mail.example.com</code>, reserved example IPv4 <code>203.0.113.10</code>. Replace the IP with your VPS's actual public routed address. In Cloudflare select <strong>the customer's zone → DNS → Records</strong>. If another service is authoritative, make the changes there instead.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Name in example zone</th>
+<th>Content</th>
+<th>Where the value comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>mail</code></td>
+<td>Actual VPS IPv4</td>
+<td>VPS provider; use <strong>DNS only</strong> for a mail host</td>
+</tr>
+<tr>
+<td>AAAA</td>
+<td><code>mail</code></td>
+<td>Actual working IPv6, only if mail is configured for it</td>
+<td>VPS provider/network; do not publish broken IPv6</td>
+</tr>
+<tr>
+<td>MX</td>
+<td><code>@</code></td>
+<td><code>mail.example.com</code>; priority as specified by your installation, e.g. <code>10</code></td>
+<td>Posteliq's domain DNS view; target is a hostname, not an IP or URL</td>
+</tr>
+<tr>
+<td>TXT SPF</td>
+<td><code>@</code></td>
+<td>Exact authorized sending policy for your domain</td>
+<td>Posteliq/direct-send configuration plus any intentional relay/provider requirements</td>
+</tr>
+<tr>
+<td>TXT DKIM</td>
+<td>Selector name shown by Posteliq, such as <code>selector._domainkey</code></td>
+<td>Entire generated public TXT value</td>
+<td>This installation's Domain DNS screen; never invent the selector or copy another domain's key</td>
+</tr>
+<tr>
+<td>TXT DMARC</td>
+<td><code>_dmarc</code></td>
+<td>Your reviewed policy; initial monitoring example <code>v=DMARC1; p=none</code></td>
+<td>Admin's policy. <code>p=none</code> monitors and does not request rejection; move to enforcement only after legitimate senders align</td>
+</tr>
+<tr>
+<td>PTR / reverse DNS</td>
+<td>Actual outbound server IP</td>
+<td>Configured mail hostname</td>
+<td><strong>VPS provider</strong>, not an ordinary TXT/A record in Cloudflare</td>
+</tr>
+</tbody>
+</table>
+<p>SPF has one <code>v=spf1</code> record at a given name: merge authorized senders into that policy instead of adding conflicting SPF records. Do not blindly replace an existing policy used by another legitimate application. DKIM public keys go in DNS; DKIM private keys remain on the server. A DMARC reporting <code>rua=mailto:...</code> address, if used, must be a mailbox/reporting destination you control and are prepared to monitor.</p>
+<p>Cloudflare's normal web proxy does not carry SMTP/IMAP traffic: keep mail-host A/AAAA records <strong>DNS only</strong>. MX/TXT records are not web-proxied. Cloudflare Email Routing, if enabled, can manage MX records: resolve that conflict before moving inbound mail to Posteliq. See <a href="https://developers.cloudflare.com/dns/manage-dns-records/how-to/email-records/">Cloudflare email records</a>, <a href="https://developers.cloudflare.com/dns/troubleshooting/email-issues/">email troubleshooting</a> and <a href="https://developers.cloudflare.com/email-service/reference/troubleshooting/">SPF record uniqueness</a> (checked 7 December 2026).</p>
+<h2>Check the result</h2>
+<pre><code class="language-sh">dig +short A mail.example.com
+dig +short MX example.com
+dig +short TXT example.com
+dig +short TXT selector._domainkey.example.com
+dig +short TXT _dmarc.example.com
+dig -x 203.0.113.10 +short
+</code></pre>
+<p>Replace <code>selector</code> and the example IP first. Compare authoritative DNS and public resolver answers; caches can retain old values until TTL expires. Click Posteliq's check/refresh after propagation. A green DNS check is useful but does not prove IP reputation, mailbox login or inbox placement.</p>
+<h2>DKIM record format and rotation</h2>
+<p>The DNS panel's <code>dkimKeySize</code> selector offers <code>2048</code> and <code>1024</code>. In this source it selects which returned record to display (<code>dkim</code> or <code>dkim_short</code>), including the corresponding host name; switching the radio alone does <strong>not</strong> generate or rotate a key. Copy the matching host and entire value together. If an administrator separately rotates server signing keys, update the corresponding DNS record and verify a new test message; do not rotate during a production send without a rollout plan.</p>
+<h2>Domain SSL and certificate fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field/action</th>
+<th>What the admin supplies / checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificate method / tab (<code>menu</code>)</td>
+<td>Choose the available issuance or existing-certificate workflow. Automatic issuance requires the challenge's DNS/network prerequisites</td>
+</tr>
+<tr>
+<td>Private key (<code>certInfo.key_pem</code>)</td>
+<td>Matching PEM private key from your certificate issuance; keep complete BEGIN/END lines and never share it</td>
+</tr>
+<tr>
+<td>Certificate (<code>certInfo.cert_pem</code>)</td>
+<td>Matching PEM certificate and required chain for the hostname clients use; not the private key</td>
+</tr>
+<tr>
+<td>Apply / renew / check logs</td>
+<td>Inspect success, expiry and hostname coverage; test web and mail protocols after renewal</td>
+</tr>
+</tbody>
+</table>
+<p>The global portal certificate and a domain mail certificate are separate configuration contexts. Issuing one certificate does not prove every service is using it. IP status/blacklist detection and Not Spam guidance help investigate delivery; they do not change DNS or guarantee recipients will accept mail. External reputation checks necessarily query external DNS/check services; they are not evidence that message bodies are being uploaded.</p>
+</body></html>

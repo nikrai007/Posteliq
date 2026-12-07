@@ -172,8 +172,10 @@ getCode()
 	justify-content: center;
 	align-items: center;
 	min-height: 100%;
+	padding: 24px;
 	background: var(--color-bg-3);
 	overflow: hidden;
+	overflow-y: auto;
 	&::before {
 		content: '';
 		position: absolute;
@@ -181,6 +183,8 @@ getCode()
 		right: -15%;
 		width: 40vw;
 		height: 40vw;
+		min-width: 220px;
+		min-height: 220px;
 		border-radius: 50%;
 		background-color: var(--accent-green);
 		z-index: 0;
@@ -192,6 +196,8 @@ getCode()
 		bottom: -15%;
 		width: 40vw;
 		height: 40vw;
+		min-width: 220px;
+		min-height: 220px;
 		border-radius: 50%;
 		background-color: var(--accent-purple);
 		z-index: 0;
@@ -255,5 +261,59 @@ getCode()
 	border: 1px solid #dcdfe6;
 	overflow: hidden;
 	cursor: pointer;
+}
+
+@media (max-width: 640px) {
+	.login-container {
+		align-items: flex-start;
+		justify-content: center;
+		padding: max(16px, env(safe-area-inset-top)) 16px
+			max(16px, env(safe-area-inset-bottom));
+	}
+
+	.login-card {
+		max-width: 420px;
+		padding: 32px 20px 36px;
+		margin: auto 0;
+	}
+
+	.logo {
+		width: 84px;
+		height: 100px;
+	}
+
+	.login-title {
+		margin-bottom: 24px;
+	}
+
+	.code {
+		flex-shrink: 0;
+		width: 104px;
+		margin-left: 8px;
+	}
+}
+
+// Short landscape phones: keep the form usable without scrolling the card
+// off-screen, and let the container own the scroll when the keyboard opens.
+@media (max-height: 520px) {
+	.login-container {
+		align-items: flex-start;
+	}
+
+	.login-card {
+		margin: 16px 0;
+		padding-top: 24px;
+		padding-bottom: 28px;
+	}
+
+	.logo {
+		width: 64px;
+		height: 76px;
+	}
+
+	.login-title {
+		margin-top: 8px;
+		margin-bottom: 16px;
+	}
 }
 </style>

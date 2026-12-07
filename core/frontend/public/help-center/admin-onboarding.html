@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Admin runbook: initial VPS setup and onboarding a mail customer</h1>
+<p>Audience: Posteliq administrators only. This is your operating checklist when a customer asks you to host email. The customer does not configure Posteliq and does not receive your administrator login. Examples below use reserved example domains/IPs; replace them before use.</p>
+<h2>1. Decide what the customer is buying</h2>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What the admin creates</th>
+<th>What it does not create</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An inbox such as hello@example.com</td>
+<td>Mail domain, mailbox, DNS, TLS, client access</td>
+<td>A marketing subscriber or billing subscription</td>
+</tr>
+<tr>
+<td>Newsletters</td>
+<td>Verified sender/mailbox or relay, contact group, template, campaign</td>
+<td>An inbox for each recipient</td>
+</tr>
+<tr>
+<td>Application email</td>
+<td>Verified sender, Send API configuration and restricted sending key</td>
+<td>A customer portal admin account</td>
+</tr>
+</tbody>
+</table>
+<p>The current UI does not provide a complete reseller billing system, per-customer isolated admin dashboard, plan checkout, or automated invoicing. Keep your customer/account records separately. A mailbox's <strong>User Type</strong> is not evidence of tenant isolation; leave ordinary customer mailboxes as General. Do not share the global admin/API token with customers.</p>
+<h2>2. Collect these details before making changes</h2>
+<p>Ask for the domain they own; proof/authorization to change its DNS; who manages authoritative DNS; requested addresses and display names; quota per mailbox; aliases/forwarding destinations; whether existing mail must be migrated; and the named customer contact for handover. Record whether the service is inbox hosting, campaign sending, API sending, or a combination.</p>
+<p>For existing email, export the current MX/TXT records and inventory mailboxes, aliases and old messages first. Changing MX does not migrate old mail. Agree a cutover window, prepare the new mailboxes, plan a separate tested IMAP migration if needed, and retain the old service during verification. Do not remove the existing provider first.</p>
+<h2>3. Prepare your VPS once</h2>
+<p>Use the repository's <a href="/help-center/docker.html">Docker installation guide</a>, <a href="/help-center/preparation.html">preparation guide</a> and the installed release's installer/README. The Compose file is the authority for deployed ports and volumes; local preview settings are not a production recipe.</p>
+<table>
+<thead>
+<tr>
+<th>Where you act</th>
+<th>Value/action</th>
+<th>How you verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPS provider console</td>
+<td>Public, routed IPv4; mail permitted by provider; inbound TCP 25; outbound TCP 25 for direct delivery</td>
+<td>Ask provider about restrictions; a working SSH/website connection does not prove SMTP works</td>
+</tr>
+<tr>
+<td>VPS + provider firewall</td>
+<td>Allow only required published service ports below; preserve your SSH access</td>
+<td>Check both provider security group and host firewall</td>
+</tr>
+<tr>
+<td>VPS disk/volumes</td>
+<td>Capacity for all mailboxes, logs, database and backup headroom</td>
+<td>Inspect Docker volumes/mounts and free disk; never remove volumes to fix login</td>
+</tr>
+<tr>
+<td>DNS console</td>
+<td>Portal hostname A record to your actual public VPS IP</td>
+<td>Resolve the hostname from outside the server</td>
+</tr>
+<tr>
+<td>VPS reverse proxy / Posteliq network settings</td>
+<td>HTTPS host, certificate and internal upstream matching deployment</td>
+<td>Browser login over HTTPS and valid certificate</td>
+</tr>
+<tr>
+<td>Posteliq Settings</td>
+<td>Unique admin password, timezone, safe path, access restrictions</td>
+<td>Re-login in another session before closing the working session</td>
+</tr>
+<tr>
+<td>Backup system</td>
+<td>Database, mail storage, config, certificates and keys; protect secrets</td>
+<td>Restore a test backup to an isolated environment</td>
+</tr>
+</tbody>
+</table>
+<p>Default Compose port map (a customized .env can override these):</p>
+<table>
+<thead>
+<tr>
+<th>Port / direction</th>
+<th>Purpose</th>
+<th>Admin decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP 80 inbound</td>
+<td>Web HTTP / certificate HTTP challenge</td>
+<td>Keep available if the chosen certificate workflow needs it; redirect web use to HTTPS</td>
+</tr>
+<tr>
+<td>TCP 443 inbound</td>
+<td>HTTPS portal/webmail</td>
+<td>Expose with a valid certificate</td>
+</tr>
+<tr>
+<td>TCP 25 inbound</td>
+<td>Other mail servers delivering to your mailboxes</td>
+<td>Required for normal direct incoming mail</td>
+</tr>
+<tr>
+<td>TCP 25 outbound</td>
+<td>Your server delivering to other domains</td>
+<td>Needed for direct delivery; a relay uses its own submission port instead</td>
+</tr>
+<tr>
+<td>TCP 587 inbound</td>
+<td>Authenticated SMTP submission, STARTTLS</td>
+<td>For configured customer mail clients</td>
+</tr>
+<tr>
+<td>TCP 465 inbound</td>
+<td>Authenticated SMTP over implicit TLS</td>
+<td>Alternative when enabled and tested</td>
+</tr>
+<tr>
+<td>TCP 993 inbound</td>
+<td>IMAP over implicit TLS</td>
+<td>Recommended client inbox connection when enabled</td>
+</tr>
+<tr>
+<td>TCP 995 inbound</td>
+<td>POP3 over implicit TLS</td>
+<td>Only if you offer POP; IMAP is generally appropriate for multi-device synchronization</td>
+</tr>
+<tr>
+<td>TCP 143 / 110 inbound</td>
+<td>IMAP / POP with STARTTLS where configured</td>
+<td>Do not instruct clients to send credentials unencrypted; only expose if needed</td>
+</tr>
+<tr>
+<td>127.0.0.1:25432 / :26379</td>
+<td>Default PostgreSQL / Redis host bindings</td>
+<td>Keep internal; never open these to customers</td>
+</tr>
+</tbody>
+</table>
+<p>Your requested admin portal is <code>https://posteliqmail.porteliq.com</code>. <code>www.posteliqmail.porteliq.com</code> is a separate DNS name: add its record, include it in the certificate, and configure its web redirect if you want it to resolve to the primary URL. A DNS alias alone is not an HTTP redirect. Neither portal name automatically becomes a customer's email domain.</p>
+<p>Read-only VPS checks from the repository directory:</p>
+<pre><code class="language-sh">docker compose ps
+docker compose logs --tail=100
+df -h
+</code></pre>
+<p>Logs may contain addresses or operational data; redact them before sharing. Do not paste <code>.env</code>, passwords or private keys into Help search.</p>
+<h2>4. Example: onboard Acme for hello@example.com</h2>
+<ol>
+<li><strong>Admin collects:</strong> customer domain <code>example.com</code>, requested mailbox <code>hello</code>, display name <code>Acme Support</code>, agreed quota <code>5 GB</code>, and DNS access authorization.</li>
+<li><strong>Admin prepares mail identity:</strong> for this example use <code>mail.example.com</code>, resolving to the actual mail-server IP. For a shared server you may instead use the established shared mail hostname with its matching certificate/PTR; do not change the server-wide PTR for every new customer.</li>
+<li><strong>Admin opens Posteliq → Mail Domain → Add:</strong> enter <code>example.com</code>, the planned quota/mailbox allowance and configured hostname. Leave dedicated outbound IP unset unless an additional routed IP is configured. See <a href="/help-center/domain-dns.html">domain fields and DNS</a>.</li>
+<li><strong>Admin opens the customer's DNS zone:</strong> add the A/MX/TXT records shown by this installation. The customer's website can remain on its existing host; do not replace its root A record just to configure mail. Verify SPF, DKIM, DMARC and PTR as described in the DNS guide.</li>
+<li><strong>Admin opens Mailboxes → Add:</strong> local part <code>hello</code>, domain <code>example.com</code>, display name <code>Acme Support</code>, a unique strong password, quota <code>5 GB</code>, quota limit on, General user, active on. See <a href="/help-center/mailboxes.html">mailbox fields</a>.</li>
+<li><strong>Admin prepares TLS:</strong> certificate must cover the hostname clients actually use. Verify both IMAP and SMTP, not only the portal's HTTPS certificate.</li>
+<li><strong>Admin chooses outbound delivery:</strong> direct delivery if provider/network/IP are suitable, or an explicitly configured SMTP relay. A relay handles outgoing mail; it does not replace incoming MX/mailbox storage. See <a href="/help-center/smtp-relay.html">relay fields</a>.</li>
+<li><strong>Admin tests with authorized test accounts:</strong> log in to the new mailbox; send one message to an external test address; reply back; check inbox and spam; inspect received headers for SPF/DKIM/DMARC; test an attachment; verify quota and display name. Confirm an unauthenticated external sender cannot relay mail through your server to an unrelated external recipient.</li>
+<li><strong>Admin hands over:</strong> full address, temporary unique password through a secure channel, tested webmail URL, IMAP host/port/TLS, SMTP host/port/TLS with authentication, and your support contact. Never hand over VPS SSH, Cloudflare credentials, relay provider master credentials, or Posteliq admin access.</li>
+<li><strong>Admin records acceptance:</strong> customer confirms login/send/receive from the intended Mac/mobile client; record hostname, DNS status, quota, enabled services, backup policy and support owner. Monitor queue and disk after cutover.</li>
+</ol>
+<h2>5. What the admin puts in the handover sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Example / value to supply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email / username</td>
+<td><code>hello@example.com</code> (full address)</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>The unique mailbox password, delivered separately; never this guide's sample text</td>
+</tr>
+<tr>
+<td>Incoming server</td>
+<td><code>mail.example.com</code>, only after it resolves and its certificate is tested</td>
+</tr>
+<tr>
+<td>IMAP</td>
+<td><code>993</code>, SSL/TLS, if unchanged and enabled in your deployment</td>
+</tr>
+<tr>
+<td>Outgoing server</td>
+<td>Your tested mail submission hostname</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td><code>587</code> with STARTTLS or <code>465</code> with SSL/TLS, whichever you tested; authentication required</td>
+</tr>
+<tr>
+<td>Webmail URL</td>
+<td>The exact tested Webmail link from this installation; the admin portal URL is not necessarily webmail</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Your own support address and recovery procedure</td>
+</tr>
+</tbody>
+</table>
+<p>This is an <strong>admin handover checklist</strong>, not a consumer Help Center. The admin can use the customer's device type to test the corresponding client, but the help panel stays in the admin UI.</p>
+<h2>6. Follow-up operations</h2>
+<p>Password reset: confirm the requester is authorized, change only the mailbox password, then update authorized clients. Quota increase: check server free space and the commercial allowance before editing quota. Forwarding: confirm destination ownership and avoid loops. Offboarding: agree retention/export, disable access as appropriate, remove forwarding and API access, and only delete data after approved retention/export. Deleting a marketing subscriber does not delete a mailbox, and deleting a mailbox does not remove marketing consent records.</p>
+<h2>7. Stop points and troubleshooting</h2>
+<p>No incoming mail: check MX → mail host A/AAAA → inbound 25 → mailbox/domain active → quota → server logs. No outgoing mail: check authentication → sender domain → relay/direct route → outbound firewall → SMTP rejection. Certificate warning: compare the configured client hostname with certificate names and expiry. Login works but sending fails: dashboard access proves only the web service is reachable. Existing customer migration is not complete until both old data and newly arriving messages are verified.</p>
+</body></html>

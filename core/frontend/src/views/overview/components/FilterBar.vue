@@ -1,16 +1,18 @@
 <template>
 	<div class="filter-bar">
-		<div class="w-260px">
+		<div class="filter-domain">
 			<n-select v-model:value="domain" :options="domainOptions"></n-select>
 		</div>
 
 		<div class="date-filters">
-			<n-radio-group v-model:value="activeFilter" @update:value="setFilter">
-				<n-radio-button value="today">{{ $t('common.time.today') }}</n-radio-button>
-				<n-radio-button value="yesterday">{{ $t('common.time.yesterday') }}</n-radio-button>
-				<n-radio-button value="last7days">{{ $t('common.time.last7days') }}</n-radio-button>
-			</n-radio-group>
-			<div class="w-240px">
+			<div class="date-filters-scroll">
+				<n-radio-group v-model:value="activeFilter" @update:value="setFilter">
+					<n-radio-button value="today">{{ $t('common.time.today') }}</n-radio-button>
+					<n-radio-button value="yesterday">{{ $t('common.time.yesterday') }}</n-radio-button>
+					<n-radio-button value="last7days">{{ $t('common.time.last7days') }}</n-radio-button>
+				</n-radio-group>
+			</div>
+			<div class="date-picker-wrap">
 				<n-date-picker
 					:value="dateRange"
 					type="daterange"
@@ -89,12 +91,58 @@ onMounted(() => {
 <style lang="scss" scoped>
 .filter-bar {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
+	gap: 12px;
 	margin-bottom: 20px;
+	min-width: 0;
+}
+
+.filter-domain {
+	width: 260px;
+	max-width: 100%;
 }
 
 .date-filters {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 10px;
+	min-width: 0;
+}
+
+.date-filters-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	:deep(.n-radio-group) {
+		flex-wrap: nowrap;
+	}
+}
+
+.date-picker-wrap {
+	width: 240px;
+	max-width: 100%;
+}
+
+@media (max-width: 640px) {
+	.filter-bar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.filter-domain,
+	.date-picker-wrap {
+		width: 100%;
+	}
+
+	.date-picker-wrap :deep(.n-date-picker) {
+		width: 100%;
+	}
 }
 </style>

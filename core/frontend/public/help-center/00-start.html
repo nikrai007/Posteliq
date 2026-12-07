@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Start here: configure Posteliq in order</h1>
+<p><strong>For administrators only.</strong> Use this Help Center while configuring the service for a customer; it is not a consumer onboarding portal. Start with the <a href="/help-center/admin-onboarding.html">initial VPS setup and customer onboarding runbook</a>, which explains what to collect, where to configure it, how to test it, and what access details to hand over.</p>
+<h2>Detailed field guides</h2>
+<table>
+<thead>
+<tr>
+<th>Admin task</th>
+<th>Open guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial server setup, ports, customer intake and handover</td>
+<td><a href="/help-center/admin-onboarding.html">Admin onboarding runbook</a></td>
+</tr>
+<tr>
+<td>Mail domains, Cloudflare records, IPs, hostname and TLS</td>
+<td><a href="/help-center/domain-dns.html">Domain and DNS fields</a></td>
+</tr>
+<tr>
+<td>Create, batch, import/export and validate customer inboxes</td>
+<td><a href="/help-center/mailboxes.html">Mailbox fields</a></td>
+</tr>
+<tr>
+<td>Configure intentional external outbound delivery</td>
+<td><a href="/help-center/smtp-relay.html">SMTP relay fields</a></td>
+</tr>
+<tr>
+<td>Lists, imports, attributes, tags, consent, subscribe/unsubscribe</td>
+<td><a href="/help-center/contacts-fields.html">Contacts fields</a></td>
+</tr>
+<tr>
+<td>Sender, audience, schedule, tracking, concurrency and sending keys</td>
+<td><a href="/help-center/campaign-api.html">Campaign and API fields</a></td>
+</tr>
+<tr>
+<td>Customer brand profile, knowledge, templates and visual editor</td>
+<td><a href="/help-center/brand-templates.html">Brand and template fields</a></td>
+</tr>
+<tr>
+<td>Admin access, network, alerts, forwarding, BCC, services and queues</td>
+<td><a href="/help-center/settings.html">Settings fields</a></td>
+</tr>
+<tr>
+<td>AI providers/models and current custom-feature boundaries</td>
+<td><a href="/help-center/ai-video.html">AI and Video Outreach</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each example is illustrative. Account-specific secrets, generated DNS keys and the customer's real IP/domain must come from your installation/provider. “Where to enter” is part of each guide: Posteliq, authoritative DNS, VPS/provider, or the admin's client-validation/handover step.</p>
+<p>Posteliq has two separate jobs: a mail server moves messages, and the admin portal manages campaigns and configuration. Opening the dashboard successfully does not mean your domain is ready to deliver mail.</p>
+<ol>
+<li><strong>Prepare the server:</strong> read Preparation and Docker/Quickstart. Confirm disk capacity, persistent storage, secure administrator credentials, HTTPS and provider port restrictions. Back up before changing infrastructure.</li>
+<li><strong>Add your domain:</strong> use a domain you own, for example <code>example.com</code>. The portal URL and sending domain can be different. Add the DNS records shown by this installation. Do not copy someone else's DKIM key or server IP.</li>
+<li><strong>Verify identity:</strong> MX points incoming mail to a mail host; SPF lists permitted senders; DKIM signs messages; DMARC states how receivers handle identity failures; PTR maps your server IP back to its hostname through the VPS provider. These are separate records with separate jobs.</li>
+<li><strong>Create a mailbox:</strong> use an address on the verified domain, set a unique password and quota. Mailbox administrator flags are not automatically the same as portal account roles.</li>
+<li><strong>Choose delivery:</strong> direct delivery needs outbound TCP 25 and a reputable IP. An SMTP relay is another provider delivering on your behalf. Enter the host, port, TLS mode and credentials from that provider; do not guess them.</li>
+<li><strong>Import contacts:</strong> use permission-based lists, check the expected import columns, deduplicate and preserve unsubscribe/suppression status. Test a small sample first.</li>
+<li><strong>Build a template:</strong> preview it and check variable names against the actual contact fields. A template variable is a placeholder replaced for each recipient; missing data needs a fallback where supported.</li>
+<li><strong>Create a campaign:</strong> choose sender, subject, template, recipients/tags, schedule and tracking options. Verify timezone and recipient count. Send an explicitly authorized test to your own mailbox before scheduling a real campaign.</li>
+<li><strong>Monitor:</strong> review delivered, bounce, queue, open and click figures. Accepted SMTP delivery is not proof of inbox placement. Open/click tracking can be distorted by privacy tools and automated scanners.</li>
+</ol>
+<h2>Where to get values</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Where the real value comes from</th>
+<th>Example only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain</td>
+<td>Domain you control</td>
+<td>example.com</td>
+</tr>
+<tr>
+<td>Public IP</td>
+<td>VPS/network provider</td>
+<td>Your actual routed IP, never a copied screenshot</td>
+</tr>
+<tr>
+<td>Mail hostname</td>
+<td>Your configured mail identity and DNS</td>
+<td>mail.example.com</td>
+</tr>
+<tr>
+<td>MX target</td>
+<td>Mail host displayed by your configuration</td>
+<td>mail.example.com</td>
+</tr>
+<tr>
+<td>DKIM TXT</td>
+<td>Generated by your installation</td>
+<td>Copy the entire generated public key</td>
+</tr>
+<tr>
+<td>SMTP host/port/security</td>
+<td>Relay provider's account instructions</td>
+<td>Common submission ports are 587 or 465; mode must match</td>
+</tr>
+<tr>
+<td>API key</td>
+<td>Your own account at the selected service</td>
+<td>Secret: do not paste into Help Center</td>
+</tr>
+<tr>
+<td>Timezone</td>
+<td>Your scheduling requirements</td>
+<td>Asia/Kolkata, if that is your intended schedule</td>
+</tr>
+</tbody>
+</table>
+<h2>How to use this Help Center</h2>
+<p>Portal login fields are your administrator username, administrator password and the displayed verification code when requested. These are not the customer's mailbox credentials. The Help button is shown for the portal's admin role. Documentation contains no private account values; do not store secrets in it.</p>
+<p>Type a question or feature name into the search field and select a matching guide. This version retrieves documentation; it does not generate AI answers. Guides remain open while you operate the admin page. On a phone, close the panel when you need the whole screen. Screenshot labels may reflect the original upstream interface; follow current form labels and generated values.</p>
+<h2>Troubleshooting sequence</h2>
+<p>If login is blank, inspect failed frontend assets and server routes before changing mail settings. If domain verification fails, compare authoritative DNS records and allow for TTL propagation. If sending fails, inspect the queue/log's SMTP response before retrying. Authentication failures usually require checking account credentials and TLS settings; connection timeouts require checking DNS/network/firewall/provider restrictions. Never repeatedly resend an entire campaign to diagnose a single failure.</p>
+</body></html>

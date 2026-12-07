@@ -1,37 +1,72 @@
 <template>
-	<n-layout-header ref="headerRef" :style="{ top: `${top}px` }">
+	<n-layout-header ref="headerRef" class="app-header" :style="{ top: `${top}px` }">
 		<div class="header-left">
-			<n-button class="icon-btn" :bordered="false" @click="handleCollapse">
+			<n-button
+				v-if="isMobileNav"
+				class="icon-btn"
+				:bordered="false"
+				:aria-label="t('layout.header.openMenu')"
+				aria-controls="mobile-navigation"
+				:aria-expanded="isMobileNavOpen ? 'true' : 'false'"
+				@click="handleToggleMobileNav">
+				<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path
+						fill="currentColor"
+						d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+				</svg>
+			</n-button>
+			<span v-if="isMobileNav" class="mobile-brand"><img src="/favicon.svg" alt="" />Posteliq</span>
+			<n-button v-else class="icon-btn" :bordered="false" @click="handleCollapse">
 				<i class="icon" :class="isCollapse ? 'i-mdi-menu-close' : 'i-mdi-menu-open'"></i>
 			</n-button>
-			<n-button type="primary" text class="text-14px" @click="handleGoIssues">
+			<n-button
+				v-if="!isMobileNav"
+				type="primary"
+				text
+				class="text-14px header-submit"
+				@click="handleGoIssues">
 				{{ t('layout.header.submit') }}
 				<i class="i-mdi:arrow-right ml-1px"></i>
 			</n-button>
 		</div>
 
 		<div class="header-right">
-			<n-button class="icon-btn" :bordered="false" @click="handleSetTheme">
+			<n-button v-if="!isMobileNav" class="icon-btn" :bordered="false" aria-label="Switch theme" @click="handleSetTheme">
 				<i class="icon" :class="theme === 'light' ? 'i-ri-sun-line' : 'i-ri-moon-line'"></i>
 			</n-button>
-			<n-dropdown
-				v-if="langOptions.length > 0"
+			<n-dropdown trigger="click"
+				v-if="!isMobileNav && langOptions.length > 0"
 				size="large"
 				:options="langOptions"
 				@select="handleLangAction">
-				<n-button class="icon-btn" :bordered="false">
+				<n-button class="icon-btn" :bordered="false" aria-label="Language">
 					<i class="icon i-mdi-language text-20px"></i>
 				</n-button>
 			</n-dropdown>
 			<InstanceSwitcher />
-			<n-dropdown size="large" :options="userOptions" @select="handleUserAction">
-				<n-button class="icon-btn" :bordered="false">
+			<n-dropdown trigger="click" v-if="!isMobileNav" size="large" :options="userOptions" @select="handleUserAction">
+				<n-button class="icon-btn" :bordered="false" aria-label="Account">
 					<i class="icon i-mdi-user-outline"></i>
 				</n-button>
 			</n-dropdown>
-			<n-button type="primary" text class="text-14px" @click="handleGoVersion">
+			<n-button
+				v-if="!isMobileNav"
+				type="primary"
+				text
+				class="text-14px"
+				@click="handleGoVersion">
 				{{ version }}
 			</n-button>
+			<n-dropdown trigger="click" v-else size="large" :options="moreOptions" @select="handleMoreAction">
+				<n-button class="icon-btn" :bordered="false" :aria-label="t('layout.header.more')">
+					<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path
+							fill="currentColor"
+							d="M12 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" />
+					</svg>
+				</n-button>
+			</n-dropdown>
+			<HelpCenter />
 		</div>
 	</n-layout-header>
 </template>
@@ -40,7 +75,9 @@
 import { storeToRefs } from 'pinia'
 import { DropdownOption } from 'naive-ui'
 import { useUserStore, useGlobalStore, useThemeStore } from '@/store'
+import { useResponsive } from '@/hooks/useResponsive'
 import InstanceSwitcher from './InstanceSwitcher.vue'
+import HelpCenter from '@/features/help/HelpCenter.vue'
 import { getVersionInfo } from '@/api/modules/settings'
 import { isObject } from '@/utils'
 
@@ -58,13 +95,19 @@ const version = ref('--')
 const userStore = useUserStore()
 
 const globalStore = useGlobalStore()
-const { isCollapse, langList } = storeToRefs(globalStore)
+const { isCollapse, isMobileNavOpen, langList } = storeToRefs(globalStore)
+
+const { isMobileNav } = useResponsive()
 
 const themeStore = useThemeStore()
 const { theme } = storeToRefs(themeStore)
 
 const handleCollapse = () => {
 	globalStore.setCollapse()
+}
+
+const handleToggleMobileNav = () => {
+	globalStore.toggleMobileNav()
 }
 
 const handleGoIssues = () => {
@@ -79,6 +122,25 @@ const userOptions = ref<DropdownOption[]>([
 		key: 'logout',
 	},
 ])
+
+// On phones the version badge and submit link move into an overflow menu so
+// every control stays reachable without wrapping the header.
+const moreOptions = computed<DropdownOption[]>(() => [
+	{ label: theme.value === 'dark' ? 'Light mode' : 'Dark mode', key: 'theme' },
+	{ label: 'Language', key: 'language', children: langOptions.value.map(item => ({ ...item, key: `lang:${item.key}` })) },
+	...userOptions.value,
+	{
+		label: `${t('layout.header.submit')} (${version.value})`,
+		key: 'issues',
+	},
+])
+
+const handleMoreAction = (key: string) => {
+	if (key === 'issues') handleGoIssues()
+	else if (key === 'theme') handleSetTheme()
+	else if (key.startsWith('lang:')) handleLangAction(key.slice(5))
+	else handleUserAction(key)
+}
 
 const handleSetTheme = () => {
 	themeStore.setTheme(theme.value === 'dark' ? 'light' : 'dark')
@@ -124,7 +186,7 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.n-layout-header {
+.app-header {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -143,7 +205,15 @@ onMounted(() => {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	min-width: 0;
 }
+
+.header-right {
+	justify-content: flex-end;
+}
+
+.mobile-brand { display:flex; align-items:center; gap:6px; font-size:17px; font-weight:700; letter-spacing:-.4px; }
+.mobile-brand img { width:22px; height:26px; }
 
 .header-item {
 	color: var(--color-text-4);
@@ -159,5 +229,29 @@ onMounted(() => {
 	--n-font-size: 22px;
 	--n-text-color: var(--color-text-4);
 	--n-ripple-color: none;
+}
+
+.ui-icon {
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	color: var(--color-text-4);
+	flex: none;
+}
+
+@media (max-width: 1024px) {
+	.app-header {
+		padding: 0 8px;
+	}
+
+	.header-left,
+	.header-right {
+		gap: 0;
+	}
+
+	.icon-btn {
+		--n-width: 44px;
+		--n-height: 44px;
+	}
 }
 </style>

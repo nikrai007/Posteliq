@@ -30,15 +30,37 @@ defineProps({
 	--n-padding-top: 24px;
 	--n-padding-bottom: 24px;
 	--n-text-color: var(--color-card-text-1);
+	min-width: 0;
 }
 
 .title {
 	margin-bottom: 15px;
 	font-size: 18px;
 	font-weight: 400;
+	overflow-wrap: anywhere;
 }
 
 .value {
 	font-size: 20px;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+	.metric-card {
+		--n-padding-top: 16px;
+		--n-padding-bottom: 16px;
+	}
+
+	.title {
+		margin-bottom: 8px;
+		font-size: 13px;
+	}
+
+	.value {
+		font-size: 26px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.2;
+	}
 }
 </style>

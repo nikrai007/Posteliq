@@ -4,7 +4,7 @@
 		v-model:value="search"
 		v-bind="$attrs"
 		class="bt-search"
-		:style="{ width: `${width}px` }"
+		:style="searchStyle"
 		@keyup.enter="onSearch">
 		<template v-if="prefix" #prefix>
 			<div class="flex items-center cursor-pointer" @click="onSearch">
@@ -25,11 +25,14 @@ import { InputInst } from 'naive-ui'
 interface Props {
 	width?: number | string
 	prefix?: boolean
+	/** When true the input fills the available width on phones only. */
+	responsive?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
 	width: 240,
 	prefix: false,
+	responsive: true,
 })
 
 const inputRef = ref<InputInst | null>(null)
@@ -42,6 +45,11 @@ const search = defineModel<string>('value', {
 	default: '',
 })
 
+const searchStyle = computed(() => ({
+	width: `${props.width}px`,
+	maxWidth: props.responsive ? '100%' : undefined,
+}))
+
 const onSearch = () => {
 	emit('search', search.value)
 }
@@ -52,3 +60,11 @@ defineExpose({
 	},
 })
 </script>
+
+<style lang="scss" scoped>
+@media (max-width: 640px) {
+	.bt-search {
+		width: 100% !important;
+	}
+}
+</style>

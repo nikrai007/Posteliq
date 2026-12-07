@@ -1,11 +1,11 @@
 <template>
-	<n-dropdown size="large" :options="dropdownOptions" @select="handleSelect">
-		<n-button class="icon-btn" :bordered="false">
+	<n-dropdown trigger="click" size="large" :options="dropdownOptions" @select="handleSelect">
+		<n-button class="icon-btn" :bordered="false" :aria-label="t('layout.instances.manage')">
 			<i class="icon i-mdi-server-network text-18px"></i>
 		</n-button>
 	</n-dropdown>
 
-	<n-modal v-model:show="showManageModal" preset="card" :title="t('layout.instances.manage')" style="width: 520px">
+	<n-modal v-model:show="showManageModal" preset="card" :title="t('layout.instances.manage')" style="width: min(520px, calc(100vw - 24px))">
 		<div v-if="instanceStore.instances.length === 0" class="text-center py-16px color-gray">
 			{{ t('layout.instances.noInstances') }}
 		</div>

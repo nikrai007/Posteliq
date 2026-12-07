@@ -6,16 +6,18 @@
 		:show-size-picker="showSizePicker"
 		:show-quick-jumper="showQuickJumper"
 		:page-sizes="pageSizes"
-		:display-order="['pages', 'size-picker', 'quick-jumper']"
+		:page-slot="pageSlot"
+		:display-order="displayOrder"
 		@update:page="updatePage"
 		@update:page-size="updatePageSize">
 		<template v-if="showTotal" #suffix="{ itemCount }">
-			<span class="ml-8px text-14px"> Total {{ itemCount }} </span>
+			<span class="bt-table-page-total"> Total {{ itemCount }} </span>
 		</template>
 	</n-pagination>
 </template>
 
 <script lang="ts" setup>
+import { useResponsive } from '@/hooks/useResponsive'
 import { getNumber, getLocalStorage, setLocalStorage } from '@/utils'
 
 interface Props {
@@ -39,6 +41,16 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
 	refresh: []
 }>()
+
+const { isPhone } = useResponsive()
+
+// Phones show fewer page buttons so the control stays on one line, and drop
+// the size picker/quick jumper that can't be tapped comfortably.
+const pageSlot = computed(() => (isPhone.value ? 5 : 9))
+const displayOrder = computed(() => {
+	if (isPhone.value) return ['pages']
+	return ['pages', 'size-picker', 'quick-jumper']
+})
 
 const key = computed(() => {
 	const { storeKey } = props
@@ -79,3 +91,22 @@ const initPageSize = () => {
 
 initPageSize()
 </script>
+
+<style lang="scss" scoped>
+.bt-table-page-total {
+	margin-left: 8px;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.bt-table-page-total {
+		display: none;
+	}
+
+	:deep(.n-pagination) {
+		--n-item-font-size: 13px;
+		justify-content: flex-start;
+	}
+}
+</style>

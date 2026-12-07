@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Mailboxes: create, batch, import, export and hand over access</h1>
+<p>Admin location: <strong>Mailboxes</strong>. A mailbox is an inbox/account on a configured mail domain. A subscriber in Contacts is a campaign recipient and has no mailbox password. Follow the <a href="/help-center/admin-onboarding.html">admin customer onboarding runbook</a> before handing over access.</p>
+<h2>Add / edit fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+<th>Example / checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email local part (<code>local_part</code>)</td>
+<td>The part before @</td>
+<td><code>hello</code>, not <code>hello@example.com</code>; editing the existing address is disabled</td>
+</tr>
+<tr>
+<td>Domain (<code>domain</code>)</td>
+<td>Select the customer's existing mail domain</td>
+<td><code>example.com</code> → result <code>hello@example.com</code></td>
+</tr>
+<tr>
+<td>Display Name (<code>full_name</code>)</td>
+<td>Human-readable sender name</td>
+<td><code>Acme Support</code>; required, and initially follows the local part</td>
+</tr>
+<tr>
+<td>Password (<code>password</code>)</td>
+<td>Unique secret generated for this mailbox</td>
+<td>UI requires at least 8 characters with uppercase, lowercase and a digit. Use a stronger unique generated value; keep it out of examples/screenshots</td>
+</tr>
+<tr>
+<td>Quota limit (<code>quota_active</code>)</td>
+<td>On to enforce the mailbox allowance</td>
+<td>On (<code>1</code>) / off (<code>0</code>); off is not unlimited VPS storage</td>
+</tr>
+<tr>
+<td>Quota (<code>quota</code>)</td>
+<td>Mailbox storage number, minimum 1 in the form</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>Unit (<code>unit</code>)</td>
+<td>GB or MB</td>
+<td><code>GB</code> with <code>5</code> means 5 × 1024³ bytes</td>
+</tr>
+<tr>
+<td>User Type (<code>isAdmin</code>)</td>
+<td>General for ordinary mail customers</td>
+<td>General=<code>0</code>, Admin=<code>1</code>. This flag is not a verified per-customer portal isolation feature</td>
+</tr>
+<tr>
+<td>Status (<code>active</code>)</td>
+<td>Whether the mailbox should be enabled</td>
+<td>On=<code>1</code>; disabling is not deletion or an export</td>
+</tr>
+</tbody>
+</table>
+<p>When editing, do not assume a masked/returned password is a new plaintext secret. To reset credentials deliberately enter a new unique value, save and test login. Reload the mailbox record to verify quota/status, then test authenticated send and receive.</p>
+<h2>Batch add</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value / practical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain (<code>domain</code>)</td>
+<td>Existing customer mail domain</td>
+</tr>
+<tr>
+<td>Prefix (<code>prefix</code>)</td>
+<td>Letters, numbers, underscores or hyphens, such as <code>team</code>; source adds a sequence number and random letters, e.g. <code>team0ab</code>. Empty prefix generates a random one</td>
+</tr>
+<tr>
+<td>Count (<code>count</code>)</td>
+<td>Number to generate; UI minimum 1, source backend rejects more than 5000</td>
+</tr>
+<tr>
+<td>Password (<code>password</code>)</td>
+<td>Present in the UI, but the checked-in batch controller does not pass this field to its creation service. That service generates per-account passwords and returns addresses; obtain/reset credentials using the supported mailbox workflow and test before handover</td>
+</tr>
+<tr>
+<td>Quota limit, quota, unit</td>
+<td>Same meaning as individual creation; ensure aggregate capacity</td>
+</tr>
+</tbody>
+</table>
+<p>For a customer with a few named staff addresses, individual creation is clearer than generated numbered accounts. Securely preserve returned batch credentials; never send the entire batch export to one individual customer unless all accounts belong to them.</p>
+<h2>CSV import: exact source columns and pitfalls</h2>
+<p>The UI upload accepts CSV. Importing a contact-list CSV here will not work: mailbox records require account/domain/password information. Source parser recognizes these case-sensitive headers:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td>Full address, e.g. <code>hello@example.com</code>; source can split this into local part/domain</td>
+</tr>
+<tr>
+<td><code>full_name</code></td>
+<td>Display name, e.g. <code>Acme Support</code></td>
+</tr>
+<tr>
+<td><code>local_part</code></td>
+<td><code>hello</code>; keep consistent with username</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td><code>example.com</code>, already configured</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>Unique actual plaintext initial password; never omit</td>
+</tr>
+<tr>
+<td><code>password_encode</code></td>
+<td>Migration-specific encoded-password field; leave out for ordinary new account creation, do not invent an encoding</td>
+</tr>
+<tr>
+<td><code>quota</code></td>
+<td>Integer <strong>bytes</strong>, e.g. <code>5368709120</code> for 5 GiB; unlike UI entry this has no GB selector</td>
+</tr>
+<tr>
+<td><code>quota_active</code></td>
+<td>Source import currently forces <code>1</code></td>
+</tr>
+<tr>
+<td><code>is_admin</code></td>
+<td><code>0</code> for ordinary customers</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td>Source import converts zero to active (<code>1</code>); verify and explicitly disable after import if required</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-csv">username,full_name,local_part,domain,password,quota,quota_active,is_admin,active
+hello@example.com,Acme Support,hello,example.com,REPLACE_WITH_UNIQUE_SECRET,5368709120,1,0,1
+</code></pre>
+<p>Replace the secret placeholder before upload. <strong>Source behavior to know:</strong> empty passwords fall back to a weak built-in value; zero quota falls back to <code>1000</code>; invalid integers parse as zero. Therefore provide explicit valid passwords/byte quotas and test one record first. These are existing implementation limitations, not recommended settings. The deployed binary can differ from checked-in source, so confirm imported values before any customer handover.</p>
+<p>Import can partially succeed. Inspect success/failure counts, check which accounts exist and retry only failed rows. Do not assume an error means all rows were rolled back. Delete securely any temporary CSV containing passwords once the authorized handover/migration is complete.</p>
+<h2>Export and list controls</h2>
+<p>Export domain (<code>domain</code>) limits the export scope; select the intended customer domain. Format (<code>format</code>) is CSV or TXT. Inspect the file before sharing: it may contain sensitive account fields, and an account-list export is <strong>not an email-message backup</strong>. Domain and keyword filters on the list only change the displayed results. Check selected rows before batch actions. Deleting accounts can remove access/data; export/retention decisions belong to the admin.</p>
+<h2>Admin client-validation checklist</h2>
+<p>Use the complete email address as the username. Test the configured IMAP hostname with port 993/SSL-TLS and authenticated SMTP on 587/STARTTLS or 465/SSL-TLS if those ports are enabled. Enter the customer's mailbox password, not the portal admin password or relay master password. Verify TLS names, send externally, reply back, and confirm synchronization on a second device. Supply the exact tested webmail URL from the installation; do not guess its path from the portal address.</p>
+</body></html>

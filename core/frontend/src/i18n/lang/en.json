@@ -74,7 +74,9 @@
 	},
 	"layout": {
 		"header": {
-			"submit": "Submit a Request"
+			"submit": "Submit a Request",
+			"openMenu": "Open navigation menu",
+			"more": "More options"
 		},
 		"instances": {
 			"title": "Instances",

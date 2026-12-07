@@ -11,12 +11,22 @@ body,
 }
 
 body {
-	min-width: 1100px;
 	margin: 0;
 	line-height: 1.2;
 	font-size: 12px;
 	color: var(--color-text-1);
 	font-family: 'Open Sans', sans-serif;
+	/* Phones must be able to render the app at their natural width. Desktop
+	   layouts are protected by their own min-widths instead of a global clamp. */
+	min-width: 320px;
+	overflow-wrap: break-word;
+}
+
+/* Never allow page-wide horizontal scrolling caused by a single wide child.
+   Deliberate table/editor scrolling happens inside dedicated containers. */
+#root,
+#app {
+	max-width: 100%;
 }
 
 input[type='password']::-ms-reveal {

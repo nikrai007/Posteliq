@@ -15,10 +15,30 @@ export default defineStore('GlobalStore', () => {
 
 	const isCollapse = ref(false)
 
+	const isMobileNavOpen = ref(false)
+
 	const temp_subject = ref("")
 
 	const setCollapse = () => {
 		isCollapse.value = !isCollapse.value
+	}
+
+	const openMobileNav = () => {
+		isMobileNavOpen.value = true
+	}
+
+	const closeMobileNav = () => {
+		isMobileNavOpen.value = false
+	}
+
+	const toggleMobileNav = () => {
+		isMobileNavOpen.value = !isMobileNavOpen.value
+	}
+
+	const syncViewport = (isMobile: boolean) => {
+		if (!isMobile && isMobileNavOpen.value) {
+			isMobileNavOpen.value = false
+		}
 	}
 
 	const getLang = async () => {
@@ -40,10 +60,15 @@ export default defineStore('GlobalStore', () => {
 		lang,
 		langList,
 		isCollapse,
+		isMobileNavOpen,
 		temp_subject,
 		getLang,
 		setLang,
 		setCollapse,
+		openMobileNav,
+		closeMobileNav,
+		toggleMobileNav,
+		syncViewport,
 	}
 }, {
 	persist: [

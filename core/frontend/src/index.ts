@@ -15,4 +15,10 @@ app.use(pinia)
 app.use(router)
 app.mount('#root')
 
+if ('serviceWorker' in navigator && window.isSecureContext) {
+	navigator.serviceWorker.register('/sw.js').catch(error => {
+		console.warn('Posteliq offline screen is unavailable:', error)
+	})
+}
+
 export { app }

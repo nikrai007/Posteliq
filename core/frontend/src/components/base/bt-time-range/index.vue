@@ -1,16 +1,20 @@
 <template>
 	<div class="bt-time-range">
-		<n-radio-group v-model:value="activeFilter" @update:value="setFilter">
-			<n-radio-button value="today">{{ $t('common.time.today') }}</n-radio-button>
-			<n-radio-button value="yesterday">{{ $t('common.time.yesterday') }}</n-radio-button>
-			<n-radio-button value="last7days">{{ $t('common.time.last7days') }}</n-radio-button>
-		</n-radio-group>
-		<n-date-picker
-			:value="dateRange"
-			type="daterange"
-			:is-date-disabled="dateDisabled"
-			@update:value="onDateRangeChange">
-		</n-date-picker>
+		<div class="bt-time-range-scroll">
+			<n-radio-group v-model:value="activeFilter" @update:value="setFilter">
+				<n-radio-button value="today">{{ $t('common.time.today') }}</n-radio-button>
+				<n-radio-button value="yesterday">{{ $t('common.time.yesterday') }}</n-radio-button>
+				<n-radio-button value="last7days">{{ $t('common.time.last7days') }}</n-radio-button>
+			</n-radio-group>
+		</div>
+		<div class="bt-time-range-picker">
+			<n-date-picker
+				:value="dateRange"
+				type="daterange"
+				:is-date-disabled="dateDisabled"
+				@update:value="onDateRangeChange">
+			</n-date-picker>
+		</div>
 	</div>
 </template>
 
@@ -73,6 +77,42 @@ setFilter(defaultType)
 <style lang="scss" scoped>
 .bt-time-range {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
+	min-width: 0;
+}
+
+.bt-time-range-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	:deep(.n-radio-group) {
+		flex-wrap: nowrap;
+	}
+}
+
+.bt-time-range-picker {
+	min-width: 0;
+	max-width: 100%;
+}
+
+@media (max-width: 640px) {
+	.bt-time-range {
+		width: 100%;
+	}
+
+	.bt-time-range-picker {
+		width: 100%;
+
+		:deep(.n-date-picker) {
+			width: 100%;
+		}
+	}
 }
 </style>

@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Contacts, consent, tags and subscription pages: admin field guide</h1>
+<p>Admin location: <strong>Contacts</strong>. These records are recipients, not hosted mailboxes. Values come from the customer's authorized contact list and your subscription policy, not the VPS or Cloudflare. Preserve existing opt-outs when importing customer data.</p>
+<h2>Groups</h2>
+<p>Group Name (<code>name</code>): a label such as <code>Acme newsletter</code>; rename changes the label, not the customer's mail domain. Opt-in (<code>double_optin</code>): Single (<code>0</code>) or Double (<code>1</code>). Single accepts a subscription without a separate confirmation; Double requires confirmation. Choose according to the intended consent flow and configure confirmation content before publishing the form. The campaign shortcut Create Group also offers <code>status</code>: Confirmed=<code>1</code>, Unconfirmed=<code>0</code>, plus CSV upload (<code>file_data</code>, with detected <code>file_type</code>). Use the contact CSV example below and inspect the new group before sending.</p>
+<p>Group keyword search filters names. Export CSV/TXT is a contact export, not mailbox backup. Settings opens the selected group's form and subscribe/unsubscribe configuration. Check the group name before editing, exporting or deleting it.</p>
+<h2>Import subscribers</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Enter / select</th>
+<th>Example / consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overwrite (<code>overwrite</code>)</td>
+<td>No=<code>0</code>, Yes=<code>1</code></td>
+<td>Start with No; overwriting existing records can replace stored attributes/status</td>
+</tr>
+<tr>
+<td>Subscription status (<code>default_active</code>)</td>
+<td>Subscribed=<code>1</code>, Unsubscribed=<code>0</code></td>
+<td>Import opt-outs as unsubscribed; a previous purchase alone is not a reason to override their choice</td>
+</tr>
+<tr>
+<td>Confirmation status (<code>status</code>)</td>
+<td>Confirmed=<code>1</code>, Unconfirmed=<code>0</code></td>
+<td>Use Confirmed only when confirmation/consent is established; this is separate from subscribed status</td>
+</tr>
+<tr>
+<td>Group (<code>group_ids</code>)</td>
+<td>One or more existing groups</td>
+<td><code>Acme newsletter</code>; select deliberately even if UI validation permits an empty selection</td>
+</tr>
+<tr>
+<td>Data mode (<code>import_type</code>)</td>
+<td>Upload CSV=<code>1</code>, paste=<code>2</code></td>
+<td>Choose the mode matching your data</td>
+</tr>
+<tr>
+<td>File</td>
+<td>UTF-8 CSV using the displayed/downloaded sample headers</td>
+<td>Not XLSX renamed to CSV</td>
+</tr>
+<tr>
+<td>Paste data (<code>contacts</code>)</td>
+<td>Addresses in the format instructed beside the field</td>
+<td>Use one test address first; use CSV for structured attributes</td>
+</tr>
+</tbody>
+</table>
+<p>Source sample format (JSON inside CSV needs doubled quotes):</p>
+<pre><code class="language-csv">email,attributes
+alex@example.net,&quot;{&quot;&quot;first_name&quot;&quot;:&quot;&quot;Alex&quot;&quot;,&quot;&quot;city&quot;&quot;:&quot;&quot;Pune&quot;&quot;}&quot;
+</code></pre>
+<p>After import, inspect counts, a sample record, group membership and statuses. A successfully parsed file does not prove all addresses are deliverable. Use the supplied download-template action when unsure about the deployed backend's format.</p>
+<h2>Edit a subscriber</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email (<code>email</code>)</td>
+<td>Existing address; read-only in edit</td>
+</tr>
+<tr>
+<td>Subscription (<code>active</code>)</td>
+<td>Subscribed <code>1</code> / unsubscribed <code>0</code>; preserve opt-out decisions</td>
+</tr>
+<tr>
+<td>Groups (<code>group_ids</code>)</td>
+<td>Current membership; disabled in this edit form</td>
+</tr>
+<tr>
+<td>Status (<code>status</code>)</td>
+<td>Confirmed <code>1</code> / unconfirmed <code>0</code>; not the mailbox active flag</td>
+</tr>
+<tr>
+<td>Attributes (<code>attribs</code>)</td>
+<td>Valid JSON object such as <code>{&quot;first_name&quot;:&quot;Alex&quot;,&quot;city&quot;:&quot;Pune&quot;}</code>. Match template field names exactly; no trailing commas</td>
+</tr>
+</tbody>
+</table>
+<p>Example: an admin imports a customer list with a <code>city</code> attribute, then previews a template with that record. A missing attribute will not be fixed by changing DNS. Keep personalization syntax aligned with <a href="/help-center/template_variables.html">template variables</a>.</p>
+<h2>Tags and audience selection</h2>
+<table>
+<thead>
+<tr>
+<th>Screen / field</th>
+<th>What to enter / do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tag Name (<code>name</code>)</td>
+<td>Descriptive segment label, e.g. <code>paid-plan</code></td>
+</tr>
+<tr>
+<td>Tag Group (<code>group_id</code>)</td>
+<td>Group that owns the tag; disabled during edit</td>
+</tr>
+<tr>
+<td>Bulk tagging Group / Tags (<code>group_id</code>, <code>tag_ids</code>)</td>
+<td>Select the group and tags to apply</td>
+</tr>
+<tr>
+<td>Bulk data (<code>data</code>)</td>
+<td>Explicit address list in the format shown; one address per line for the displayed list workflow</td>
+</tr>
+<tr>
+<td>Bulk action (<code>mark_include</code>)</td>
+<td>Tag these=<code>1</code>, tag except these=<code>0</code>; the latter can affect a much larger audience</td>
+</tr>
+<tr>
+<td>Subscriber batch tags (<code>tag_ids</code>, <code>action</code>)</td>
+<td>Selected tags, Add=<code>1</code> / Remove=<code>2</code>; check selected subscribers first</td>
+</tr>
+<tr>
+<td>Subscriber filters</td>
+<td>Group, subscription state, tags, activity state, activity interval and keyword narrow the list; they do not automatically mutate records</td>
+</tr>
+</tbody>
+</table>
+<p>Activity intervals include 7, 30, 90, 180 and 365 days. Tracking-based activity can be affected by privacy software. Before a bulk action verify both the filter and selected rows; “tag except” is not “remove tag”.</p>
+<h2>Group settings → Subscribe</h2>
+<p>All these values are configured <strong>in Posteliq for the selected group</strong>. Destination pages must already exist on a website you control; entering a URL does not create the page or its DNS record.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value and small example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List type (<code>double_optin</code>)</td>
+<td>Double Opt-in for a confirmation step, Single for the intended single-step flow</td>
+</tr>
+<tr>
+<td>Confirmation subject (<code>confirm_subject</code>)</td>
+<td><code>Confirm your Acme newsletter subscription</code></td>
+</tr>
+<tr>
+<td>Confirmation URL (<code>confirm_url</code>)</td>
+<td>Your intended confirmation page URL, e.g. <code>https://www.example.com/confirm</code>; follow the UI's generated-link/token instructions</td>
+</tr>
+<tr>
+<td>Confirmation email HTML (<code>confirm_mail_html</code>)</td>
+<td>Branded content retaining the required generated confirmation link; changing its label is different from removing its token</td>
+</tr>
+<tr>
+<td>Welcome subject (<code>welcome_subject</code>)</td>
+<td><code>Welcome to Acme updates</code></td>
+</tr>
+<tr>
+<td>Success URL (<code>success_url</code>)</td>
+<td><code>https://www.example.com/subscribed</code>, a real page shown after success</td>
+</tr>
+<tr>
+<td>Send welcome email (<code>send_welcome_email</code>)</td>
+<td>On=<code>1</code> only if the welcome message is desired</td>
+</tr>
+<tr>
+<td>Welcome HTML (<code>welcome_mail_html</code>)</td>
+<td>Your welcome content; preview before enabling</td>
+</tr>
+<tr>
+<td>Already subscribed URL (<code>already_url</code>)</td>
+<td><code>https://www.example.com/already-subscribed</code>, a real explanatory page</td>
+</tr>
+</tbody>
+</table>
+<p>The Subscribe Form/Code tabs provide embed code. Copy the generated code into the authorized customer's website, retaining the form action and hidden identifiers; do not paste an admin token into public HTML. Make sure the generated public base URL is the intended HTTPS host (Settings → Reverse proxy address). Test with a fresh authorized address: submit → confirmation if enabled → successful state → welcome if enabled. Check Posteliq's resulting record, not only the browser's success page.</p>
+<h2>Group settings → Unsubscribe</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject (<code>unsubscribe_subject</code>)</td>
+<td><code>You have been unsubscribed from Acme updates</code></td>
+</tr>
+<tr>
+<td>Redirect URL (<code>unsubscribe_redirect_url</code>)</td>
+<td>Your real page, e.g. <code>https://www.example.com/unsubscribed</code></td>
+</tr>
+<tr>
+<td>Send unsubscribe email (<code>send_unsubscribe_email</code>)</td>
+<td>On/off depending on your intended notification behavior</td>
+</tr>
+<tr>
+<td>HTML (<code>unsubscribe_mail_html</code>)</td>
+<td>Clear confirmation content; do not turn it into another promotional message</td>
+</tr>
+</tbody>
+</table>
+<p>Test the generated unsubscribe link from a real test email. Verify the contact becomes unsubscribed and is excluded from the next applicable send. A redirect alone does not prove the database status changed. Preserve the template's generated unsubscribe expression instead of hardcoding one recipient's link.</p>
+<h2>Suspend list and scans</h2>
+<p>Automatic scan (<code>autoScan</code>) controls ongoing scanning; review its confirmation before enabling. Manual scan Group (<code>group_id</code>) selects the group. Method (<code>oper</code>): <code>1</code> no operation/report, <code>2</code> add to exception table, <code>3</code> delete from group. Start with report-only when investigating. Inspect scan logs and affected addresses before a mutating scan. Removing a contact from a group or the suspend list does not repair their remote mailbox and does not create consent. Keyword search only filters results.</p>
+</body></html>

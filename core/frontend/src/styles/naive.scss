@@ -56,3 +56,61 @@ button.n-button {
 		}
 	}
 }
+
+// ---------------------------------------------------------------------------
+// Naive UI internals that are teleported to <body>, so they need global rules.
+// Dialogs already cap themselves at 100vw - 32px; these cover the remaining
+// popovers that would otherwise spill past a phone viewport.
+// ---------------------------------------------------------------------------
+
+.n-modal-container,
+.n-drawer-container {
+	max-width: 100vw;
+}
+
+@media (max-width: 640px) {
+	// Keep iOS from zooming the page when a form field receives focus.
+	.n-input input, .n-input textarea, .n-base-selection-input {
+		font-size: 16px;
+	}
+	// Date pickers: the two-month range calendar is wider than a phone.
+	// Collapse it to a single scrollable column instead of cutting it off.
+	.n-date-panel--daterange,
+	.n-date-panel--datetimerange {
+		grid-template-areas:
+			'left-calendar'
+			'right-calendar'
+			'footer'
+			'action';
+		max-width: calc(100vw - 16px);
+		max-height: calc(100vh - 16px);
+		overflow: auto;
+	}
+
+	// The vertical divider has no column to live in once stacked.
+	.n-date-panel--daterange > .n-date-panel__divider,
+	.n-date-panel--datetimerange > .n-date-panel__divider,
+	.n-date-panel--daterange .n-date-panel__vertical-divider,
+	.n-date-panel--datetimerange .n-date-panel__vertical-divider {
+		display: none;
+	}
+
+	.n-date-panel--daterange .n-date-panel-calendar--end,
+	.n-date-panel--datetimerange .n-date-panel-calendar--end {
+		border-left: none;
+		border-top: 1px solid var(--n-panel-header-divider-color);
+	}
+
+	// Dropdown menus and selects should never be wider than the screen.
+	.n-base-select-menu,
+	.n-dropdown-menu {
+		max-width: calc(100vw - 16px);
+	}
+
+	// Keep toast messages inside the viewport.
+	.n-message-container {
+		left: 8px !important;
+		right: 8px !important;
+		width: auto !important;
+	}
+}

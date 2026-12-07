@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Campaigns and Send API: field values, safe test and reporting</h1>
+<p>Admin location: <strong>Email Marketing</strong> or <strong>Send API</strong>. First verify the sending domain/mailbox/relay and prepare the audience and template. None of these fields asks for your Cloudflare account credentials or VPS root password.</p>
+<h2>Campaign create / edit</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value source / example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From (<code>addresser</code>)</td>
+<td>Select an existing sender, e.g. <code>hello@example.com</code></td>
+<td>Actual sending address; verify its domain and route first</td>
+</tr>
+<tr>
+<td>Display name (<code>full_name</code>)</td>
+<td><code>Acme Support</code></td>
+<td>Human-readable sender name, not authentication username</td>
+</tr>
+<tr>
+<td>Subject (<code>subject</code>)</td>
+<td><code>Your Acme service update</code></td>
+<td>Required email subject; preview personalization</td>
+</tr>
+<tr>
+<td>Recipient group (<code>group_id</code>, displayed <code>groupName</code>)</td>
+<td>Existing intended contact group</td>
+<td>Group membership determines audience; cannot be changed in the edit path shown by this UI</td>
+</tr>
+<tr>
+<td>Tags (<code>tag_ids</code>)</td>
+<td>Tags within selected group</td>
+<td>Narrows the intended audience</td>
+</tr>
+<tr>
+<td>Tag logic (<code>tag_logic</code>)</td>
+<td>OR / AND / NOT</td>
+<td>OR matches any chosen tag, AND all, NOT excludes chosen matches; confirm computed audience/count before sending</td>
+</tr>
+<tr>
+<td>Template (<code>template_id</code>, <code>templateContent</code>)</td>
+<td>Select saved template and inspect preview</td>
+<td>Content is loaded from that template, not from a VPS file path</td>
+</tr>
+<tr>
+<td>Save outbox (<code>is_record</code>)</td>
+<td>Hidden with <code>v-if=false</code>; source initializes it to <code>1</code></td>
+<td>This is not currently an editable switch, even though a bound field exists in source</td>
+</tr>
+<tr>
+<td>IP warmup (<code>warmup</code>)</td>
+<td>On to associate the campaign with the application's sending-IP warmup/rate limiting</td>
+<td>Limits sending rate; does not repair poor reputation or override provider limits</td>
+</tr>
+<tr>
+<td>Unsubscribe (<code>unsubscribe</code>)</td>
+<td>Include unsubscribe mechanism for applicable mail</td>
+<td>Verify the generated link works with the group settings</td>
+</tr>
+<tr>
+<td>Track clicks (<code>track_click</code>)</td>
+<td>Enable if wanted/appropriate</td>
+<td>Rewrites/tracks links; check final destinations</td>
+</tr>
+<tr>
+<td>Track opens (<code>track_open</code>)</td>
+<td>Enable if wanted/appropriate</td>
+<td>Open signal is not proof of a person reading the message</td>
+</tr>
+<tr>
+<td>Thread mode (<code>threadsType</code>)</td>
+<td>Automatic or custom</td>
+<td>Controls sending parallelism, not mailbox count</td>
+</tr>
+<tr>
+<td>Threads (<code>threads</code>)</td>
+<td>Custom integer 1–100 in this UI</td>
+<td>Start low, e.g. <code>1</code>, for your first test; provider limits still apply</td>
+</tr>
+<tr>
+<td>Send mode (<code>sendTimeType</code>)</td>
+<td>Now or scheduled</td>
+<td>“Now” can start real delivery after confirmation</td>
+</tr>
+<tr>
+<td>Start time (<code>start_time</code>)</td>
+<td>Intended date/time in the configured scheduling context</td>
+<td>Check system timezone and displayed saved schedule, especially when browser/server zones differ</td>
+</tr>
+<tr>
+<td>Remark (<code>remark</code>)</td>
+<td>Internal label, e.g. <code>Acme December update</code></td>
+<td>Helps find the task later</td>
+</tr>
+<tr>
+<td>Test email (<code>testEmail</code>)</td>
+<td>An address you control and are authorized to email</td>
+<td>Test one recipient before a production audience</td>
+</tr>
+</tbody>
+</table>
+<p>Admin example: create a test group with one controlled address → select verified sender → choose a simple saved template → fill subject/name → keep low concurrency → send test → verify sender, rendered variables, links, unsubscribe and headers → inspect actual audience count → schedule the production task. Test delivery can have side effects such as tracking/recipient records; use dedicated test data.</p>
+<p>Task lists provide keyword/page controls and task status/actions. Read the exact confirmation before starting, pausing, restarting or deleting. A retry can resend to some recipients; first inspect task detail and recipient delivery statuses. Analytics date range (<code>dateRange</code>) and providers (<code>providers</code>) change the report scope, not the campaign's recipients.</p>
+<h2>Send API configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Enter / select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API name (<code>api_name</code>)</td>
+<td>Internal purpose, e.g. <code>Acme order notifications</code></td>
+</tr>
+<tr>
+<td>From / domain (<code>addresser</code>, <code>domain</code>)</td>
+<td>Existing verified sender; domain follows selection</td>
+</tr>
+<tr>
+<td>Display name (<code>full_name</code>)</td>
+<td><code>Acme Orders</code></td>
+</tr>
+<tr>
+<td>Subject (<code>subject</code>)</td>
+<td>Intended subject/default required by this sending configuration</td>
+</tr>
+<tr>
+<td>Template (<code>template_id</code>, <code>template_content</code>)</td>
+<td>Saved template; preview/edit from the form</td>
+</tr>
+<tr>
+<td>Active (<code>active</code>)</td>
+<td>On=<code>1</code> to permit use, off=<code>0</code> to disable this sending configuration</td>
+</tr>
+<tr>
+<td>Unsubscribe (<code>unsubscribe</code>)</td>
+<td>Intended unsubscribe behavior; match message purpose and template</td>
+</tr>
+<tr>
+<td>Click/open tracking (<code>track_click</code>, <code>track_open</code>)</td>
+<td>Explicit on/off choices; verify generated links and privacy expectations</td>
+</tr>
+<tr>
+<td>IP whitelist (<code>ip_whitelist</code>)</td>
+<td>Comma-separated actual caller egress IPs, e.g. <code>203.0.113.20</code> as an illustration only. Empty means no IP restriction</td>
+</tr>
+<tr>
+<td>Group (<code>group_id</code>)</td>
+<td>Existing group for this API's recipient handling; inspect the UI's auto-create behavior when not selected</td>
+</tr>
+<tr>
+<td>API test recipient (<code>recipient</code>)</td>
+<td>Your controlled external test address</td>
+</tr>
+</tbody>
+</table>
+<p>The whitelist IP is the <strong>application server's public outbound IP as seen by Posteliq</strong>, not necessarily the Posteliq VPS IP, Cloudflare proxy IP, or the developer's laptop IP. Account for the deployed proxy/network setup and test the restriction. Never whitelist a copied documentation IP.</p>
+<p>After saving, use the generated sending key and the release's <a href="/help-center/api_mail_guide.html">Send API guide</a>. Use the exact endpoint, method, headers and payload documented by your running release; keep the key in your application's server-side secret store. Do not expose it in browser JavaScript or confuse it with the global management API token in Settings. Test a single message, verify receipt/logs, then integrate the customer's application. Disable/rotate compromised access through the supported release workflow.</p>
+<p>API list time range (<code>tableParams.time_range</code>), active-state and keyword filters narrow displayed records. Copy-key actions expose a secret to your clipboard: do not paste it into Help. Overview/detail reports explain counts; accepted/queued/delivered status does not guarantee inbox placement. Bounces, deferrals, opens and clicks represent different events.</p>
+</body></html>

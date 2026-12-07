@@ -1,8 +1,10 @@
 <template>
 	<div class="bt-title mb-8px!">{{ title }}</div>
-	<n-tabs :value="activeTab" type="line" class="route-tabs" @update:value="handleUpdateTab">
-		<n-tab-pane v-for="tab in tabs" :key="tab.name" :name="tab.name" :tab="tab.title"> </n-tab-pane>
-	</n-tabs>
+	<div class="route-tabs-scroll">
+		<n-tabs :value="activeTab" type="line" class="route-tabs" @update:value="handleUpdateTab">
+			<n-tab-pane v-for="tab in tabs" :key="tab.name" :name="tab.name" :tab="tab.title"> </n-tab-pane>
+		</n-tabs>
+	</div>
 	<router-view />
 </template>
 
@@ -61,10 +63,31 @@ addTab(route)
 </script>
 
 <style lang="scss" scoped>
+.route-tabs-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
 .route-tabs {
 	--n-tab-gap: 32px;
 	--n-tab-padding: 12px 4px;
 	--n-pane-padding-top: 16px;
 	--n-tab-border-color: var(--color-border-1);
+
+	:deep(.n-tabs-nav) {
+		min-width: max-content;
+	}
+}
+
+@media (max-width: 640px) {
+	.route-tabs {
+		--n-tab-gap: 20px;
+	}
 }
 </style>

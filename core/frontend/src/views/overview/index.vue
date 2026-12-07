@@ -20,9 +20,13 @@
 			</metric-card>
 			<metric-card
 				class="cursor-pointer"
+				role="button"
+				tabindex="0"
 				:title="$t('overview.delayedQueue')"
 				:value="delayedQueue"
 				:text-color="delayedQueue > 0 ? theme.warningColor : ''"
+				@keydown.enter="onClickDelayedQueue"
+				@keydown.space.prevent="onClickDelayedQueue"
 				@click="onClickDelayedQueue">
 			</metric-card>
 		</div>
@@ -169,11 +173,12 @@ onMounted(() => {
 <style lang="scss" scoped>
 .email-analytics-container {
 	padding: 20px;
+	min-width: 0;
 }
 
 .metrics-cards {
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 	gap: 20px;
 	margin-bottom: 20px;
 }
@@ -182,15 +187,62 @@ onMounted(() => {
 	display: flex;
 	gap: 20px;
 	margin-bottom: 20px;
+	min-width: 0;
 
 	.provider-table-card,
 	.send-today-card {
 		flex: 1;
+		min-width: 0;
 	}
 }
 
 .rate-charts-card {
 	display: flex;
 	gap: 20px;
+	min-width: 0;
+
+	> :deep(.n-card) {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 1024px) {
+	.detail-row {
+		flex-direction: column;
+	}
+
+	.rate-charts-card {
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 640px) {
+	.email-analytics-container {
+		padding: 12px;
+	}
+
+	.metrics-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+		margin-bottom: 12px;
+		> :last-child { grid-column: 1 / -1; }
+		> :last-child :deep(.n-card__content) { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+		> :last-child :deep(.title) { margin-bottom:0; }
+	}
+
+	:deep(.n-card-header), :deep(.n-card__content) {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.detail-row {
+		gap: 12px;
+		margin-bottom: 12px;
+	}
+
+	.rate-charts-card {
+		gap: 12px;
+	}
 }
 </style>

@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Settings, security, forwarding and queues</h1>
+<p>This is an administrator reference. All fields below live in Posteliq unless the row explicitly says VPS/provider. Saving a portal value does not automatically configure an external DNS zone or firewall.</p>
+<h2>Common → security, network and system fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter / source</th>
+<th>Example and verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Username (<code>securityForm.username</code>)</td>
+<td>Your portal administrator identifier</td>
+<td>A unique admin name; not a mailbox address unless deliberately configured that way. Save and test another login</td>
+</tr>
+<tr>
+<td>New password (<code>securityForm.newPassword</code>)</td>
+<td>Unique strong administrator secret</td>
+<td>Password-manager generated; never use the local demo credentials on a public VPS</td>
+</tr>
+<tr>
+<td>Confirm password (<code>securityForm.confirmPassword</code>)</td>
+<td>Exactly the same new password</td>
+<td>Both fields must match; successful change clears them</td>
+</tr>
+<tr>
+<td>Security path (<code>securityForm.securityPath</code>)</td>
+<td>The intended private admin entry path in the format shown</td>
+<td>Record the exact resulting login URL. It is not a substitute for authentication; preserve SSH/recovery access before changing</td>
+</tr>
+<tr>
+<td>SSL enabled (<code>networkForm.sslEnabled</code>)</td>
+<td>Read-only/disabled switch in this form</td>
+<td>Status display, not an editable activation control</td>
+</tr>
+<tr>
+<td>SSL key (<code>networkForm.sslKey</code>)</td>
+<td>PEM private key matching the portal certificate</td>
+<td>Complete PEM including delimiters; not the public certificate</td>
+</tr>
+<tr>
+<td>SSL certificate (<code>networkForm.sslCert</code>)</td>
+<td>PEM certificate/chain for the portal hostname</td>
+<td>Must cover <code>posteliqmail.porteliq.com</code> and any configured alias; test HTTPS after saving</td>
+</tr>
+<tr>
+<td>Domain / hostname (<code>networkForm.domain</code>)</td>
+<td>Configured system mail hostname</td>
+<td><code>mail.example.com</code> as an example; align with mail identity, DNS and PTR. This is not the reverse-proxy URL field</td>
+</tr>
+<tr>
+<td>Port (<code>port</code>)</td>
+<td>Intended web port</td>
+<td>The UI generates a terminal command. Typing a value alone does not apply it: review/run the displayed command <strong>on the VPS</strong>, coordinate firewall/proxy changes, and retest access</td>
+</tr>
+<tr>
+<td>Timezone region (<code>zone</code>)</td>
+<td>Choose the region from the loaded list</td>
+<td><code>Asia</code> if offered</td>
+</tr>
+<tr>
+<td>Timezone area (<code>area</code>)</td>
+<td>Choose the intended city/zone</td>
+<td><code>Kolkata</code> if offered; verify saved full timezone and campaign schedule</td>
+</tr>
+<tr>
+<td>Whitelist enabled (<code>ipWhitelistEnable</code>)</td>
+<td>Turn on only after adding a tested administrator egress IP</td>
+<td>A mobile carrier's IP can change; maintain a recovery path</td>
+</tr>
+<tr>
+<td>Whitelist IP (<code>ip</code>)</td>
+<td>Actual permitted public client IP in a backend-supported format</td>
+<td>Your office/VPN egress IP, not the Posteliq server's address by habit. Add, test, then enable</td>
+</tr>
+<tr>
+<td>Reverse proxy address (<code>domain</code> in ProxySettings)</td>
+<td>Externally reachable web base address in the UI's required format</td>
+<td>Use the intended HTTPS portal/public-link address. This controls generated external links; it does not install an external proxy or certificate</td>
+</tr>
+<tr>
+<td>API documentation enabled (<code>apiInfo.api_doc_enabled</code>)</td>
+<td>Enable/disable documented management API exposure as intended</td>
+<td>Follow the confirmation; test permitted access</td>
+</tr>
+<tr>
+<td>API documentation URL (<code>apiInfo.api_doc_url</code>)</td>
+<td>Generated read-only URL</td>
+<td>Open only on your intended deployment</td>
+</tr>
+<tr>
+<td>Swagger URL (<code>apiInfo.swagger_url</code>)</td>
+<td>Generated read-only API schema URL</td>
+<td>Use the running version's schema for request fields</td>
+</tr>
+<tr>
+<td>Management API token (<code>apiInfo.api_token</code>)</td>
+<td>Generated read-only secret</td>
+<td>Keep server-side; do not give to an ordinary mail customer or confuse with a Send API key</td>
+</tr>
+<tr>
+<td>Retention days (<code>form.day</code>)</td>
+<td>Positive whole number of days for the configured log/data retention</td>
+<td>Example <code>30</code> only if it matches your retention needs; review what this release prunes before reducing it</td>
+</tr>
+</tbody>
+</table>
+<p>Whitelist Delete removes one entry; Clear removes all entries. Inspect whether restriction is enabled before clearing. Reverse-proxy Reset removes the override and can change generated subscription/tracking URLs. Test a fresh generated link after any URL change; previously sent emails may still contain old URLs.</p>
+<p>The reverse-proxy field explicitly expects the format <code>https://example.com</code>; for the intended deployment use <code>https://posteliqmail.porteliq.com</code> after that hostname actually works. <strong>Apply Certificate</strong> uses the configured hostname and displays the required A record/server IP in its confirmation. Verify those values and challenge reachability first; it does not automatically add arbitrary <code>www</code> aliases.</p>
+<h2>Notification and blacklist fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Admin value / effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blacklist alert enabled (<code>alert_enabled</code>)</td>
+<td>Enables alerting using the configured notification settings</td>
+</tr>
+<tr>
+<td>Automatic blacklist check (<code>auto_scan_enabled</code>)</td>
+<td>Enables scheduled reputation checking; review confirmation and external-check behavior</td>
+</tr>
+<tr>
+<td>Notification name (<code>form.name</code>)</td>
+<td><code>Posteliq operations alerts</code>, a descriptive identity</td>
+</tr>
+<tr>
+<td>Sender email (<code>form.sender_email</code>)</td>
+<td>Authorized alert-sender mailbox, e.g. <code>alerts@example.com</code></td>
+</tr>
+<tr>
+<td>SMTP password (<code>form.smtp_password</code>)</td>
+<td>That sender/provider's SMTP credential, not the Posteliq admin password</td>
+</tr>
+<tr>
+<td>SMTP server (<code>form.smtp_server</code>)</td>
+<td>Actual SMTP host from the alert delivery service</td>
+</tr>
+<tr>
+<td>SMTP port (<code>form.smtp_port</code>)</td>
+<td>Provider's supported port; form starts at 465 and permits 1–65535</td>
+</tr>
+<tr>
+<td>Recipients (<code>form.recipient_list</code>)</td>
+<td>One authorized operations address per line; source splits at newline</td>
+</tr>
+</tbody>
+</table>
+<p>Save settings, re-open to confirm and verify an actual supported test/alert delivery before relying on it. If the mail server itself fails, an alert route that depends on that same server can also fail. Reputation checks involve external lookups; keep message content/secrets out of labels and diagnostic requests.</p>
+<h2>Forward and BCC: exact rule fields</h2>
+<table>
+<thead>
+<tr>
+<th>Form / field</th>
+<th>What the admin enters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward status (<code>active</code>)</td>
+<td>On/off for the rule</td>
+</tr>
+<tr>
+<td>Forwarded user (<code>address</code>)</td>
+<td>Source address, e.g. <code>sales@example.com</code>; immutable in edit</td>
+</tr>
+<tr>
+<td>Receiving user (<code>goto</code>)</td>
+<td>Authorized destination address(es) in the displayed supported format; start with one <code>owner@example.net</code> and test</td>
+</tr>
+<tr>
+<td>Forward domain (<code>domain</code>)</td>
+<td>Hidden with <code>v-if=false</code> in this UI; not a field you need to fill</td>
+</tr>
+<tr>
+<td>BCC source (<code>address</code>)</td>
+<td>Address the rule matches; inspect whether your deployment permits a domain-wide value before broadening scope</td>
+</tr>
+<tr>
+<td>BCC copy-to (<code>goto</code>)</td>
+<td>Authorized archive/destination mailbox</td>
+</tr>
+<tr>
+<td>BCC type (<code>type</code>)</td>
+<td>Sender matches outgoing sender; Recipient matches recipient. Choose the direction you intend</td>
+</tr>
+<tr>
+<td>BCC status (<code>active</code>)</td>
+<td>On/off; inspect rule after save</td>
+</tr>
+</tbody>
+</table>
+<p>Example: the admin configures a Recipient BCC rule for a customer support address to an approved archive mailbox, then sends one authorized test into that support address and checks both deliveries. A forward can change routing; BCC makes an additional copy. Do not assume forwarding retains a local copy without testing the deployed rule. Never create a source→destination→source loop.</p>
+<h2>Administrator settings</h2>
+<p>Change username/password through the portal's supported form. Use a unique password; store it in a password manager. Test a second login before ending your current session. The IP whitelist restricts which network addresses may reach the portal: add your actual stable egress IP and preserve an emergency recovery path before enabling it. A changing mobile IP can lock you out.</p>
+<p>API access/documentation settings control integration access and documentation visibility. Use the Send API guide for the exact request shape and token placement. Keep tokens server-side; do not place them in public JavaScript, screenshots, URLs, or this search field. Rotate compromised credentials using the supported application controls.</p>
+<h2>Forwarding and BCC</h2>
+<p>A forward sends a received message to another address. BCC (blind carbon copy) silently adds a copy according to its configured rule. Choose only authorized source/destination addresses. Verify the direction and scope shown in the form before saving; test with a message you are authorized to send. Avoid loops where two addresses forward to each other. These rules can expose message contents, so do not add third-party destinations casually.</p>
+<h2>Mail services and configuration editors</h2>
+<p>Postfix handles mail transport, Dovecot handles mailbox access, Rspamd handles spam filtering, and Roundcube is webmail. Service status and restart controls affect the actual mail server. Restart only the relevant service after understanding its dependency and preserving configuration. Back up the current configuration before editing raw service settings. A syntactically invalid change can interrupt mail.</p>
+<h2>Delivery queue parameters</h2>
+<p>The queue is mail waiting for another attempt. Read the actual currently loaded values before changing them; this guide deliberately does not prescribe universal defaults.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Plain-language meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bounce_queue_lifetime</td>
+<td>How long an undeliverable notification can remain queued</td>
+</tr>
+<tr>
+<td>maximal_queue_lifetime</td>
+<td>Maximum time an ordinary queued message is retried</td>
+</tr>
+<tr>
+<td>minimal_backoff_time</td>
+<td>Minimum wait before retrying a deferred delivery</td>
+</tr>
+<tr>
+<td>maximal_backoff_time</td>
+<td>Upper limit for retry backoff</td>
+</tr>
+<tr>
+<td>queue_run_delay</td>
+<td>Interval between deferred-queue scans</td>
+</tr>
+<tr>
+<td>trigger_timeout</td>
+<td>Timeout for communication with a mail service trigger</td>
+</tr>
+</tbody>
+</table>
+<p>These are Postfix duration settings. Preserve the units and supported syntax of your installed version; consult its configuration documentation before entering a new value. Do not substitute milliseconds or bare integers without checking their meaning. Aggressive retries can worsen provider throttling. Queue deletion is destructive; a forced resend can create duplicate messages. Inspect individual errors before using bulk actions.</p>
+<p>A duration such as <code>5m</code> means five minutes in Postfix duration syntax, <code>1h</code> one hour and <code>1d</code> one day; these are syntax examples, not replacement defaults. Read the existing values in the form, change only the intended parameter and verify the saved configuration. Check the installed version's <a href="https://www.postfix.org/postconf.5.html">Postfix parameter reference</a> before tuning.</p>
+<h2>Service editor and queue actions</h2>
+<p>Service Name and Status identify actual containers. Restart acts on that selected service and can interrupt connections. The Config action is enabled for Postfix/Dovecot/Rspamd in this source. The raw <code>content</code> editor contains service-specific configuration: retain a copy, use that service's syntax, save only a reviewed change, and inspect service status/logs. This is not a generic form into which you paste DNS TXT records or provider API keys. Rspamd GUI opens its separate spam-filter application; its version-specific internal controls are not Posteliq mailbox fields.</p>
+<p>Queue list/log views show pending delivery and diagnostic output. Select the exact message/queue ID before retry/delete actions. A flush asks the queue to attempt delivery; it cannot bypass remote rejection or DNS failure. Delete discards queued messages and is not a safe substitute for fixing an error. The queue-log dialog's open/close state and table pagination are display controls, not mail configuration.</p>
+<h2>Logs and statistics</h2>
+<p>Operation logs record administrator actions; error/service logs explain failures. Record the timestamp, domain, recipient and error code when troubleshooting, and redact personal data before sharing. SMTP 4xx errors generally indicate a temporary failure; 5xx indicates a permanent rejection for that attempt. The full response is needed to determine the cause. Open and click percentages are estimates, not proof that a human read a message.</p>
+<p>Overview domain (<code>domain</code>), date range (<code>dateRange</code>), provider (<code>providers</code>) and quick period (<code>activeFilter</code>) scope the report. Operation-log type (<code>tableParams.type</code>) and keyword (<code>tableParams.keyword</code>) filter records. Pagination/page size and detail dialogs only control display; they do not alter delivery or retention. For a failure, narrow to the time/domain, open the failed-delivery detail, capture its exact SMTP response, fix the underlying cause and retry only the intended message.</p>
+</body></html>

@@ -108,10 +108,13 @@ const barChartData = computed(() => {
 .stats-header {
 	display: flex;
 	justify-content: space-around;
+	flex-wrap: wrap;
+	gap: 8px;
 	margin-bottom: 20px;
 
 	.stat-item {
 		text-align: center;
+		min-width: 0;
 	}
 
 	.stat-label {
@@ -123,6 +126,21 @@ const barChartData = computed(() => {
 	.stat-value {
 		font-size: 18px;
 		font-weight: bold;
+	}
+}
+
+@media (max-width: 640px) {
+	.stats-header {
+		margin-bottom: 12px;
+
+		.stat-label {
+			font-size: 12px;
+			margin-bottom: 2px;
+		}
+
+		.stat-value {
+			font-size: 16px;
+		}
 	}
 }
 </style>

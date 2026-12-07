@@ -64,3 +64,35 @@
 @mixin transition-all {
     transition:.1s all ease-in-out;
 }
+
+// ---------------------------------------------------------------------------
+// Responsive helpers
+// Shared across pages so phone behaviour stays consistent. Desktop rules are
+// untouched; these only relax desktop assumptions at narrow widths.
+// ---------------------------------------------------------------------------
+
+// Page shell padding that collapses on phones.
+@mixin page-padding($desktop: 24px) {
+	padding: $desktop;
+
+	@media (max-width: 640px) {
+		padding: 12px;
+	}
+}
+
+// Toolbar row that wraps instead of overflowing.
+@mixin toolbar-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+// Constrained horizontal scroll region for dense tables.
+@mixin scroll-region {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}

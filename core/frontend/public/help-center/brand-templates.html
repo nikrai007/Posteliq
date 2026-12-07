@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Posteliq Help</title><style>body{font:16px/1.65 system-ui,sans-serif;margin:0;padding:20px;color:#202631;background:#fff}img{max-width:100%;height:auto}pre,table{display:block;max-width:100%;overflow:auto}pre{padding:12px;background:#f2f4f7;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145caa}h1{font-size:24px}h2{font-size:20px}td,th{padding:8px;border:1px solid #ddd}button,.header-anchor{display:none}*{box-sizing:border-box}p,li{overflow-wrap:anywhere}</style></head><body><p>Posteliq administrator guide. Example values are illustrative; keep secrets out of search queries.</p><h1>Brand profile, AI templates and drag editor: admin field reference</h1>
+<p>These settings tell Posteliq how to prepare a customer's email content. They do not rename the global Posteliq application, change the customer's DNS or provision an inbox. Use customer-approved brand material. Save each tab and reload to verify persistence.</p>
+<h2>Mail Domain → Edit → Project Details</h2>
+<table>
+<thead>
+<tr>
+<th>Field/action</th>
+<th>Admin value / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project name (<code>project_name</code>)</td>
+<td><code>Acme customer updates</code></td>
+</tr>
+<tr>
+<td>Description (<code>description</code>)</td>
+<td>Plain description of audience, service and tone; no secrets</td>
+</tr>
+<tr>
+<td>Primary logo (<code>primary_logo</code>)</td>
+<td>Approved main logo image; inspect uploaded preview</td>
+</tr>
+<tr>
+<td>Secondary logo (<code>secondary_logo</code>)</td>
+<td>Alternate approved logo for the intended background</td>
+</tr>
+<tr>
+<td>Favicon (<code>favicon</code>)</td>
+<td>Small brand icon for this domain's brand context; not a guarantee that global portal tab branding changes</td>
+</tr>
+<tr>
+<td>Knowledge title (<code>knowledgeTitle</code>)</td>
+<td>Useful source label such as <code>Acme product facts</code></td>
+</tr>
+<tr>
+<td>Knowledge content (<code>knowledgeContent</code>)</td>
+<td>Accurate customer-approved reference text, e.g. support hours and product descriptions; preview before save</td>
+</tr>
+<tr>
+<td>Knowledge upload / preview / delete</td>
+<td>Import supported source content, inspect extracted text, remove obsolete entries deliberately</td>
+</tr>
+</tbody>
+</table>
+<p>Brand website import and AI generation can send the selected content to your configured AI provider. Do not add passwords, customer mailbox contents or private records to a brand knowledge entry unless that processing has been intentionally authorized. Importing a logo here does not automatically fix its geometry or generate a new animation.</p>
+<h2>Company Profile</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example / purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal company name (<code>legal_company_name</code>)</td>
+<td>Customer's correct business name, e.g. <code>Acme Example Ltd</code></td>
+</tr>
+<tr>
+<td>Website (<code>web_site</code>)</td>
+<td>Customer's public HTTPS website, e.g. <code>https://www.example.com</code></td>
+</tr>
+<tr>
+<td>Additional information (<code>company_profile</code>)</td>
+<td>Approved company description</td>
+</tr>
+<tr>
+<td>Contact email (<code>email</code>)</td>
+<td>Customer's intended published contact, e.g. <code>support@example.com</code></td>
+</tr>
+<tr>
+<td>Phone (<code>phone</code>)</td>
+<td>Customer-approved public phone with country code</td>
+</tr>
+<tr>
+<td>Support URL (<code>support_url</code>)</td>
+<td>Real support page, e.g. <code>https://www.example.com/help</code></td>
+</tr>
+</tbody>
+</table>
+<p>An organization-number control is commented out in this source: do not look for a working field solely because old screenshots mention it.</p>
+<h2>Styling, sitemap and footer</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accent (<code>accent_color</code>)</td>
+<td>Brand action color, e.g. <code>#C7192D</code></td>
+</tr>
+<tr>
+<td>Text (<code>text_color</code>)</td>
+<td>Legible foreground, e.g. <code>#202631</code></td>
+</tr>
+<tr>
+<td>Page background (<code>page_background</code>)</td>
+<td>Outer email background, e.g. <code>#F3F4F6</code></td>
+</tr>
+<tr>
+<td>Container background (<code>container_background</code>)</td>
+<td>Content panel background, e.g. <code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td>Footer link (<code>link_footer_color</code>)</td>
+<td>Color readable on the footer background</td>
+</tr>
+<tr>
+<td>Social link (<code>link_social_color</code>)</td>
+<td>Color for social links; check contrast</td>
+</tr>
+<tr>
+<td>Heading font (<code>heading_font</code>)</td>
+<td>Email-safe stack, e.g. <code>Arial, sans-serif</code></td>
+</tr>
+<tr>
+<td>Body font (<code>body_font</code>)</td>
+<td>Email-safe readable font stack; a font name does not install/embed a font</td>
+</tr>
+<tr>
+<td>Sitemap title (<code>item.title</code>)</td>
+<td>Link label, e.g. <code>Support</code></td>
+</tr>
+<tr>
+<td>Sitemap path/URL (<code>item.uri_path</code>)</td>
+<td>Actual customer page, e.g. <code>https://www.example.com/help</code>; verify rendered link</td>
+</tr>
+<tr>
+<td>Copyright (<code>copyright_text</code>)</td>
+<td>Customer-approved footer attribution</td>
+</tr>
+</tbody>
+</table>
+<p>Save sitemap rows with their own save action; both title and URL are required. Deleting a sitemap row removes that link from brand data, not the actual website. Disclaimer is commented out in the current footer form. The separate Typography and AI Settings tabs are not enabled in the current domain tab map; the active Styling tab already contains font fields. A dormant AI prompt field (<code>prompt</code>) is not an available configuration promise.</p>
+<h2>Template creation, HTML and AI</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What the admin supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Template name (<code>temp_name</code>)</td>
+<td><code>Acme welcome v1</code>, an internal searchable label</td>
+</tr>
+<tr>
+<td>Type (<code>add_type</code>)</td>
+<td>HTML=<code>0</code> or Drag=<code>1</code>; type selection is disabled in edit</td>
+</tr>
+<tr>
+<td>HTML (<code>html_content</code>, legacy <code>content</code>)</td>
+<td>Email HTML, not a full web app requiring JavaScript; retain intended generated variables</td>
+</tr>
+<tr>
+<td>Drag config (<code>drag_data</code>)</td>
+<td>Maintained by the visual editor; do not paste server credentials here</td>
+</tr>
+<tr>
+<td>Source domain (<code>sourceDomain</code>)</td>
+<td>Existing domain whose brand information should guide the AI template</td>
+</tr>
+<tr>
+<td>Model (<code>currentModelTitle</code>)</td>
+<td>Configured enabled model with suitable capability</td>
+</tr>
+<tr>
+<td>Prompt (<code>questionContent</code>)</td>
+<td>Specific content request, e.g. “Write a concise Acme welcome email with one support link”</td>
+</tr>
+<tr>
+<td>SpinTax (<code>useSpinTax</code>)</td>
+<td>Enable only for intentional text variations</td>
+</tr>
+<tr>
+<td>SpinTax length (<code>spinTaxLength</code>)</td>
+<td>Requested variation setting exposed by the current UI; inspect the generated variants before use</td>
+</tr>
+<tr>
+<td>Preview code (<code>previewCode</code>)</td>
+<td>Generated HTML to inspect/edit in the preview workflow</td>
+</tr>
+</tbody>
+</table>
+<p>Use <a href="/help-center/template_variables.html">template variable syntax</a> and <a href="/help-center/spintax.html">SpinTax examples</a>; do not invent handlebars variables from a contact column name. AI output needs review for factual claims, links, customer branding and unsubscribe handling. Send a controlled test after saving. Model/provider setup is in <a href="/help-center/ai-video.html">AI settings</a>.</p>
+<h2>Drag editor: field-by-field controls</h2>
+<p>Select a block on the canvas before changing its properties. Page settings affect the whole email; row settings affect the row; column settings affect one column; block/container settings affect the selected element. This scope distinction prevents an admin from changing the whole layout while intending to adjust one button.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Meaning / small example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page background / width</td>
+<td>Outer background and content width; e.g. <code>#F3F4F6</code>, <code>600</code> in the width control's pixel unit; test on narrow screens</td>
+</tr>
+<tr>
+<td>Row background / content background</td>
+<td>Outside row area versus the content inside it</td>
+</tr>
+<tr>
+<td>Column Add/Delete and selected column</td>
+<td>Changes the row structure; deletion can remove its content. Inspect the selected column first</td>
+</tr>
+<tr>
+<td>Column background, padding, border</td>
+<td>Style of that column, not all columns</td>
+</tr>
+<tr>
+<td>Text / header content</td>
+<td>Edit the visible words on the canvas; use approved copy</td>
+</tr>
+<tr>
+<td>Heading preset (<code>head</code>)</td>
+<td>UI presets H1=22px, H2=20px, H3=18px, H4=16px; then check the rendered result</td>
+</tr>
+<tr>
+<td>Font weight</td>
+<td>Regular/bold choice or offered weight; use to indicate hierarchy</td>
+</tr>
+<tr>
+<td>Font size</td>
+<td>Text size in the shown unit, e.g. 16 px for body copy</td>
+</tr>
+<tr>
+<td>Text color (<code>color</code>)</td>
+<td>Foreground color; ensure contrast with background</td>
+</tr>
+<tr>
+<td>Line height</td>
+<td>Distance between baselines, expressed as a percentage in this editor; e.g. <code>150%</code> is 24px with 16px text. The control's initial value is <code>120%</code></td>
+</tr>
+<tr>
+<td>Letter spacing</td>
+<td>Extra character spacing; start at 0 for body text</td>
+</tr>
+<tr>
+<td>Alignment (<code>textAlign</code>)</td>
+<td>Left/center/right as offered; affects the chosen container</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Internal top/right/bottom/left spacing, e.g. 16 px; use separate sides only when needed</td>
+</tr>
+<tr>
+<td>Border</td>
+<td>Width, style and color; e.g. 1 px solid <code>#D1D5DB</code>, with per-side controls where offered</td>
+</tr>
+<tr>
+<td>Rounded corners (<code>borderRadius</code>)</td>
+<td>Corner radius, e.g. 8 px; preview in actual email clients</td>
+</tr>
+<tr>
+<td>Width / auto width</td>
+<td>Automatic content sizing or explicit size in the offered unit; avoid forcing wide elements beyond the email</td>
+</tr>
+<tr>
+<td>Button background / text color</td>
+<td>Button fill and foreground; check readable contrast</td>
+</tr>
+<tr>
+<td>Button/link URL (<code>href</code>)</td>
+<td>Real destination, e.g. <code>https://www.example.com/help</code>; not a VPS path</td>
+</tr>
+<tr>
+<td>Open link in new tab (<code>target</code>)</td>
+<td><code>_blank</code> on / <code>_self</code> off; recipient client may control actual navigation</td>
+</tr>
+<tr>
+<td>Unsubscribe switch</td>
+<td>Sets the generated expression <code>{{ UnsubscribeURL . }}</code> and disables manual URL input; preserve the expression</td>
+</tr>
+<tr>
+<td>Image URL (<code>src</code>)</td>
+<td>Public HTTPS image reachable by recipients; localhost/private disk URLs will not work</td>
+</tr>
+<tr>
+<td>Image alternative text (<code>alt</code>)</td>
+<td>Description such as <code>Acme logo</code>, used when images are unavailable</td>
+</tr>
+<tr>
+<td>Image link</td>
+<td>Optional destination when the image is clicked</td>
+</tr>
+<tr>
+<td>Menu items</td>
+<td>Add/edit/remove each label and destination; layout controls horizontal/vertical display</td>
+</tr>
+<tr>
+<td>Divider width / line (<code>borderTop</code>)</td>
+<td>Separator length plus line width/style/color</td>
+</tr>
+<tr>
+<td>Container padding/alignment</td>
+<td>Spacing/placement around the block, separate from its internal button/text styling</td>
+</tr>
+</tbody>
+</table>
+<p>The editor saves through its existing workflow; still reopen the template and verify the saved version. Use the provided preview/undo/redo controls where present. A browser preview cannot reproduce every email client: verify one received message on desktop and mobile, with remote images blocked as well as loaded. External image URLs intentionally cause recipients' clients or their image proxies to request those hosts.</p>
+</body></html>
